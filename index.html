@@ -4,8 +4,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Familias"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#e8e6e1"><meta name="robots" content="noindex">
 <style>
-:root{color-scheme:light!important;--bg:#e8e6e1;--card:#fff;--head:#dcdad5;--sum:#efede9;--line:#d5d2cb;--ink:#17171a;--mut:#5d5b57;--glass:#ffffffe8;--yel:#ffe100;--ring:#0000;--hov:#0000000f;--tint:#00000021;--red:#c00000;--grn:#15803d;--ong:#fff;--act:#17171a;--on:#fff}
-:root[data-modo=dark]{color-scheme:dark!important;--bg:#000;--card:#141414;--head:#262626;--sum:#1e1e1e;--line:#333;--ink:#f5f5f5;--mut:#a8a8a8;--glass:#1f1f1fec;--ring:#303030;--hov:#ffffff17;--tint:#ffffff2e;--red:#ff6b6b;--grn:#34c759;--ong:#000;--act:#f5f5f5;--on:#141414}
+:root{color-scheme:light!important;--bg:#e8e6e1;--card:#fff;--head:#dcdad5;--sum:#efede9;--line:#d5d2cb;--ink:#17171a;--mut:#5d5b57;--glass:#ffffffe8;--yel:#ffe100;--ring:#0000;--hov:#0000000f;--tint:#00000021;--red:#c00000;--grn:#15803d;--blu:#007aff;--vid:#ffffffd9;--lens:#7676802e;--vsh:0 0 0 .5px #ffffffc0,0 10px 34px #0002,0 1px 3px #0001,inset 0 1px 0 #ffffffe6;--ong:#fff;--act:#17171a;--on:#fff}
+:root[data-modo=dark]{color-scheme:dark!important;--bg:#000;--card:#141414;--head:#262626;--sum:#1e1e1e;--line:#333;--ink:#f5f5f5;--mut:#a8a8a8;--glass:#1f1f1fec;--ring:#303030;--hov:#ffffff17;--tint:#ffffff2e;--red:#ff6b6b;--grn:#34c759;--blu:#0a84ff;--vid:#1c1c1ee0;--lens:#ffffff24;--vsh:0 0 0 .5px #ffffff30,0 10px 34px #0008,inset 0 1px 0 #ffffff29;--ong:#000;--act:#f5f5f5;--on:#141414}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif}
@@ -24,7 +24,6 @@ header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area
 h1{font-size:26px;line-height:1.05;letter-spacing:-.02em;margin:0 auto 0 0}
 .ib{height:44px;min-width:44px;padding:0 13px;border-radius:22px;background:var(--glass);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .ib:disabled{opacity:.4;cursor:default}.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#add{background:var(--grn);color:var(--ong)}
 #nube[data-st=ok]{color:var(--grn)}#nube[data-st=err]{color:var(--red)}#nube[data-st=sync] svg{animation:lat 1s ease-in-out infinite alternate}@keyframes lat{to{opacity:.35}}
 header{position:relative;z-index:2}
 body:not([data-tab=s]) header>.sus{display:none}
@@ -41,13 +40,12 @@ header::after{content:'';position:absolute;left:0;right:0;top:100%;height:30px;p
 <button class="ib sus" id="zfit" aria-label="Ajustar a la pantalla">100 %</button>
 <button class="ib wide sus" id="zin" aria-label="Ampliar">+</button>
 <button class="ib" id="nube"></button>
-<button class="ib sus" id="add" aria-label="Añadir suscripción"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="wide">Suscripción</span></button>
 </header>
 
 <style>
 #area{flex:1;min-height:0;position:relative;margin:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}#stage{position:absolute;inset:0;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #wrap{margin:0 auto;overflow:hidden;position:relative}
-#sheet{width:1280px;padding:4px 20px 130px;transform-origin:0 0;position:absolute;left:0;top:0;-webkit-text-size-adjust:none}
+#sheet{width:1280px;padding:4px 20px 0;transform-origin:0 0;position:absolute;left:0;top:0;-webkit-text-size-adjust:none}
 .svc{border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:22px;box-shadow:0 0 0 1px var(--ring),0 1px 2px #0002,0 8px 24px #00000012}
 .top{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:7px 20px 8px;text-align:left}
 .top b{font-size:28px;line-height:1.1;letter-spacing:.01em}.top span{flex:none;font-size:14px;line-height:1.4;text-align:right}.top strong{font-weight:700}
@@ -65,18 +63,23 @@ th{position:relative}.rz{position:absolute;right:0;top:0;width:11px;height:100%;
 th .l{font-size:11px;letter-spacing:-.03em;padding:0}th.nx .l{font-size:10px;letter-spacing:-.05em;text-overflow:clip}td .sm{font-size:11.5px;letter-spacing:-.02em;padding:0 2px}
 tfoot td{background:var(--sum);border-bottom:0;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mut)}tfoot td.has{color:var(--ink)}
 tfoot button{font-weight:600;color:var(--mut);text-align:left;padding-left:16px}
-#foot{text-align:center;color:var(--mut);font-size:14px;margin:6px 0}
-#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:28px;padding:6px;box-shadow:0 0 0 1px var(--line),0 10px 34px #0003}
+#foot{text-align:center;color:var(--mut);font-size:14px;margin:28px 0 6px}
+#dock{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:center;align-items:center;gap:10px;padding:0 8px;pointer-events:none;z-index:3}
+#tabs,#add{pointer-events:auto;background:var(--vid);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:var(--vsh)}
+#tabs{display:flex;position:relative;border-radius:34px;padding:5px}#lens{position:absolute;top:5px;left:0;height:calc(100% - 10px);border-radius:28px;background:var(--lens);transition:transform .45s cubic-bezier(.3,1.35,.45,1),width .45s cubic-bezier(.3,1.35,.45,1)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:7px 0 6px;font-size:10.5px;letter-spacing:-.01em;font-weight:600;border-radius:28px;transition:transform .2s,color .2s}.tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tab[aria-pressed=true]{color:var(--blu)}.tab.dn{transform:scale(.92)}
+#add{width:62px;height:62px;border-radius:31px;display:grid;place-items:center;background:var(--grn);color:var(--ong);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}#add svg{width:28px;height:28px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}#add.dn{transform:scale(.9)}
+@media(hover:hover) and (pointer:fine){.tab:hover{color:var(--blu)}#add:hover{background:color-mix(in srgb,var(--grn) 82%,#000)}}
 .seg{display:flex;gap:4px}.seg button{flex:1;height:46px;border-radius:22px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--act);color:var(--on)}
 .st #kp[aria-pressed=true]{background:var(--yel);color:#17171a}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#17171a;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 1px #fff3;pointer-events:none;opacity:0;transition:opacity .2s}#toast.on{opacity:1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:4;background:#17171a;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 1px #fff3;pointer-events:none;opacity:0;transition:opacity .2s}#toast.on{opacity:1}
 dialog{border:0;border-radius:28px;padding:20px;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0007}
 :root[data-modo=dark] dialog{box-shadow:0 0 0 1px #ffffff24,0 20px 60px #000b}
 :root[data-modo=dark] dialog::backdrop{background:#a0a0a052}
 :root[data-modo=dark] body:has(dialog[open])>:is(header,#area,#dock){filter:blur(9px)}
 @media(max-width:600px),(pointer:coarse){body:has(dialog[open])>:is(header,#area,#dock){filter:blur(9px)}dialog{overscroll-behavior:contain}
-#dock{padding:4px;border-radius:22px}#dock .seg button{height:36px;border-radius:18px}#toast{bottom:78px}}
+#dock{bottom:max(8px,calc(env(safe-area-inset-bottom) - 10px))}}
 #shut{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}#shut button{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;display:grid;place-items:center}#shut svg{width:32px;height:32px;border-radius:16px;background:var(--sum);stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;padding:3px}
 #ord{list-style:none;margin:0;padding:0}#ord li{display:flex;align-items:center;gap:4px;height:54px;border-radius:16px;padding-left:4px;background:var(--card)}#ord li.on{background:var(--sum)}#ord b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:6px}#ord button{flex:none;width:44px;height:44px;border-radius:22px;display:grid;place-items:center}#ord button:disabled{opacity:.25}#ord svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ord .gr{touch-action:none;cursor:grab;color:var(--mut)}#ord i{flex:none;width:14px;height:30px;border-radius:7px}
 dialog h2{padding-right:40px;margin:0;font-size:21px;line-height:1.2}dialog p{margin:4px 0 14px;color:var(--mut);font-size:15px}
@@ -91,15 +94,20 @@ button,#shut svg,.c span{transition:transform .13s ease-out,box-shadow .13s ease
 @media(hover:hover) and (pointer:fine){:is(.ib,.chip,.seg button,.big,.top,th button,#ord button):not(:disabled):hover,#shut button:hover svg{box-shadow:inset 0 0 0 200px var(--tint)}}
 :is(.ib,.chip,.seg button,#ord button,th button,#shut button).dn{transform:scale(.9)}.big.dn{transform:scale(.95)}:is(.top,td .t,tfoot button).dn{transform:scale(.985)}.c.dn span{transform:scale(.82)}
 :is(.ib,.chip,.seg button,.big,.top,th button,#ord button).dn,#shut button.dn svg{box-shadow:inset 0 0 0 200px var(--tint)}
-:root[data-modo=dark] :is(.big.y,.big.k,.big.g,.big.del,#add,.seg [aria-pressed=true],th.nx button){--tint:#00000038}
+:root[data-modo=dark] :is(.big.y,.big.k,.big.g,.big.del,.big.b,.seg [aria-pressed=true],th.nx button){--tint:#00000038}
 .c.dn span,td .t.dn{background:var(--hov)}.c.p.dn span{background:#f2d000}
-#dock .seg button{flex:1 1 auto;padding:0 6px;gap:6px}#dock svg,.mo svg,.or svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pg{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);padding:6px 16px 110px}.pg>div{max-width:640px;margin:0 auto}.pg h2{font-size:28px;line-height:1.1;margin:4px 4px 14px}
+.mo svg,.or svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pg{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);padding:6px 16px 130px}.pg>div{max-width:640px;margin:0 auto}.pg h2{font-size:28px;line-height:1.1;margin:4px 4px 14px}
 .box{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--ring),0 1px 2px #0002;overflow:hidden;margin-bottom:18px}.box.pad{padding:16px}.box h3{margin:0 0 10px;font-size:18px}.box p{margin:0 0 6px;color:var(--mut);font-size:15px}.box p.er{color:var(--red);font-weight:600}
 .pa{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:9px 14px;text-align:left}.pa+.pa{border-top:1px solid var(--line)}.pa i{flex:none;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;font-weight:800;font-size:19px;font-style:normal;box-shadow:0 0 0 1px var(--ring)}
 .pa>span{flex:1;min-width:0}.pa b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.pa small{display:block;font-size:14px;color:var(--mut);line-height:1.35}.pa em{display:inline-block;margin-top:5px;font-style:normal;font-weight:700;font-size:14px;background:var(--yel);color:#17171a;padding:2px 10px;border-radius:11px}
 .pa .fe{flex:none;text-align:right}.pa .fe b{white-space:nowrap}
-.or{display:flex;align-items:center;justify-content:center;gap:9px}#aj .st{margin:0}#aj .st button{padding:0 5px;gap:6px;flex:1 1 auto}
+.or{display:flex;align-items:center;justify-content:center;gap:9px}.mh{font-size:14px;font-weight:600;color:var(--mut);margin:22px 16px 7px}#aj h2+.mh{margin-top:6px}#aj .box{margin-bottom:12px}#ojb .big,#bx{margin-top:0}#ojb .big{background:var(--card);box-shadow:0 0 0 1px var(--ring)}.big.b{background:var(--blu);color:#fff}.big:disabled{opacity:.5}
+.ghs{display:flex;align-items:center;gap:10px;padding:14px 16px;font-size:15px}.ghs i{width:10px;height:10px;border-radius:5px;background:var(--mut);flex:none}.ghs .ok{background:var(--grn)}.ghs .ko{background:var(--red)}.ghs .bu{background:#ff9500}.ghs .sy{background:var(--blu);animation:lat 1s ease-in-out infinite alternate}
+.fi{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px}.fi+.fi{border-top:1px solid var(--line)}.fi label{flex:none;min-width:100px;margin:0;font-size:16px;color:var(--ink)}.fi input{flex:1;min-width:0;height:48px;border:0;background:none;text-align:right;font-size:16px;color:var(--mut)}.fi input:focus{color:var(--ink);outline:0}.fi:focus-within{box-shadow:inset 0 0 0 2px var(--blu)}.fi:first-child{border-radius:22px 22px 0 0}.fi:last-child{border-radius:0 0 22px 22px}
+.dg{display:flex;gap:12px;align-items:flex-start;padding:12px 16px}.dg+.dg{border-top:1px solid var(--line)}.dg i{width:22px;height:22px;border-radius:11px;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:800;margin-top:1px}.dg .ok{background:#1f9d4d}.dg .ko{background:#c62828}.dg .wa{background:#b86200}.dg b{display:block;font-size:15px;font-weight:600}.dg small{display:block;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.nota{font-size:14px;line-height:1.4;color:var(--mut);margin:10px 16px 0}
+#aj .st{margin:0}#aj .st button{padding:0 5px;gap:6px;flex:1 1 auto}
 #vacio{position:absolute;left:0;right:0;top:34%;text-align:center;padding:0 24px}#vacio p{margin:0 0 14px;color:var(--mut)}#vacio .big{width:auto;padding:0 26px;display:inline-block}
 dialog p.er{color:var(--red);font-weight:600}
 textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:10px 13px;font:16px/1.35 inherit}
@@ -108,15 +116,28 @@ textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid v
 <div id="vacio" hidden><p id="vt"></p><button class="big g" id="vb"></button></div>
 <section class="pg" id="pagos" aria-label="Pagos" hidden><div></div></section>
 <section class="pg" id="aj" aria-label="Ajustes" hidden><div><h2>Ajustes</h2>
-<div class="box pad"><h3>Apariencia</h3><div class="seg st" id="modos"></div></div>
-<div class="box pad"><h3>GitHub</h3><div id="gh"></div></div>
-<div class="box pad" id="ojb"><h3>Suscripciones</h3><button class="big or" id="oj"><svg viewBox="0 0 24 24"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg>Ordenar suscripciones</button></div></div></section></div>
+<h3 class="mh">Apariencia</h3><div class="seg st" id="modos"></div>
+<h3 class="mh">Sincronización con GitHub</h3>
+<div class="box"><div class="ghs" id="ghs" role="status"></div></div>
+<div class="box">
+<div class="fi"><label for="gu">Usuario</label><input id="gu" placeholder="tu-usuario" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+<div class="fi"><label for="gr">Repositorio</label><input id="gr" placeholder="Familias-datos" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+<div class="fi"><label for="gb">Rama</label><input id="gb" placeholder="main" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+<div class="fi"><label for="gf">Archivo</label><input id="gf" placeholder="Familias.xlsx" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+<div class="fi"><label for="gt">Token</label><input id="gt" type="password" placeholder="github_pat_…" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div></div>
+<button class="big g or" id="bx"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Descargar Excel</button>
+<button class="big b or" id="bd"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Diagnosticar conexión</button>
+<div class="box" id="diag" style="margin-top:12px" hidden></div>
+<p class="nota">Los datos se guardan al cambiar cada campo. El token se queda solo en este dispositivo. Los cambios se suben solos al Excel unos segundos después de guardar; si no hay conexión, se suben al recuperarla.</p>
+<div id="ojb"><h3 class="mh">Suscripciones</h3><button class="big or" id="oj"><svg viewBox="0 0 24 24"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg>Ordenar suscripciones</button></div>
+<p id="foot">Familias v0.2.1, creada por Pedro González.</p></div></section></div>
 <div id="toast" role="status"></div>
 <div id="dock">
-<div class="seg" id="tabs">
-<button data-tab="s" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM3 9.500h18M9.500 9.500V20"/></svg>Suscripciones</button>
-<button data-tab="p" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 5h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM3 10h18M8 3v4M16 3v4"/></svg>Pagos</button>
-<button data-tab="a" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>Ajustes</button></div>
+<nav id="tabs" aria-label="Pestañas"><div id="lens"></div>
+<button class="tab" data-tab="s" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM3 9.500h18M9.500 9.500V20"/></svg><span>Suscripciones</span></button>
+<button class="tab" data-tab="p" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 5h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM3 10h18M8 3v4M16 3v4"/></svg><span>Pagos</span></button>
+<button class="tab" data-tab="a" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg><span>Ajustes</span></button></nav>
+<button id="add" aria-label="Añadir suscripción"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 <dialog id="dlg"></dialog>
 
@@ -161,7 +182,7 @@ function render(){
 <table><colgroup>${wid(s).map(w=>`<col style="width:${w}px">`).join('')}${'<col>'.repeat(12)}</colgroup>
 <thead><tr>${['NOMBRE',s.c2,s.c3].map((t,k)=>`<th>${E(t)}<span class="rz" data-r="${i},${k}"></span></th>`).join('')}${s.d.map((d,c)=>`<th class="${c===nx?'nx':''}"><button class="${d.length>7?'l':''}" data-h="${i},${c}" aria-label="Columna ${E(d)||'sin fecha'}">${E(d)}</button></th>`).join('')}</tr></thead>
 <tbody>${s.p.map((p,r)=>`<tr>${['n','a','b'].map((k,j)=>`<td><button class="t ${p[k].length*7>wid(s)[j]-5?'sm':''}" data-p="${i},${r}" title="${E(p[k])}">${E(p[k])}</button></td>`).join('')}${p.c.map((_,c)=>`<td><button class="c" data-c="${i},${r},${c}"><span></span></button></td>`).join('')}</tr>`).join('')}</tbody>
-<tfoot><tr><td colspan="3"><button data-a="${i}">+ Añadir persona</button></td>${s.d.map((_,c)=>`<td data-sum="${i},${c}"></td>`).join('')}</tr></tfoot></table></section>`}).join('')+'<p id="foot">Familias v0.2.0, creada por Pedro González.</p>';
+<tfoot><tr><td colspan="3"><button data-a="${i}">+ Añadir persona</button></td>${s.d.map((_,c)=>`<td data-sum="${i},${c}"></td>`).join('')}</tr></tfoot></table></section>`}).join('');
  setW();paint();layout()}
 function paint(){
  sheet.querySelectorAll('.c').forEach(b=>{const [i,r,c]=b.dataset.c.split(',').map(Number),v=S[i].p[r].c[c];b.classList.toggle('p',v==='p');b.firstChild.textContent=typeof v==='number'?eur(v):'';
@@ -178,7 +199,7 @@ function drawP(){const h=new Date();h.setHours(0,0,0,0);
 /* zoom: la hoja mide W px y se escala entera */
 const fit=()=>Math.min(1.35,stage.clientWidth/W);
 const off=()=>Math.max(0,(stage.clientWidth-W*z)/2);
-function size(){wrap.style.width=W*z+'px';wrap.style.height=sheet.offsetHeight*z+'px';sheet.style.transform=`scale(${z})`;$('zfit').textContent=Math.round(z*100)+' %'}
+function size(){wrap.style.width=W*z+'px';wrap.style.height=sheet.offsetHeight*z+100+'px';sheet.style.transform=`scale(${z})`;$('zfit').textContent=Math.round(z*100)+' %'}
 function zoom(n,mx=stage.clientWidth/2,my=stage.clientHeight/2,px,py){
  px??=(stage.scrollLeft+mx-off())/z;py??=(stage.scrollTop+my)/z;const f=fit();z=Math.min(2.5,Math.max(f,n));fitted=z<=f+.001;size();stage.scrollLeft=px*z+off()-mx;stage.scrollTop=py*z-my}
 function layout(){if(fitted)z=fit();else z=Math.max(z,fit());size()}
@@ -221,7 +242,8 @@ const PG={s:stage,p:$('pagos'),a:$('aj')};let tab='s';
 const velo=()=>document.querySelector('header').style.setProperty('--velo',Math.min(1,Math.max(0,PG[tab].scrollTop/24)));
 for(const k in PG)PG[k].addEventListener('scroll',velo,{passive:true});
 /* la hoja sigue montada debajo para no perder ni el zoom ni la posición */
-function setTab(t){clearTimeout(pend);if(t===tab&&t!=='s')PG[t].scrollTo({top:0,behavior:suave()});tab=t;document.body.dataset.tab=t;for(const k of['p','a'])PG[k].hidden=k!==t;stage.inert=t!=='s';press($('tabs'),$('tabs').querySelector(`[data-tab=${t}]`));if(t==='p')drawP();velo()}
+function setTab(t){clearTimeout(pend);if(t===tab&&t!=='s')PG[t].scrollTo({top:0,behavior:suave()});tab=t;document.body.dataset.tab=t;for(const k of['p','a'])PG[k].hidden=k!==t;stage.inert=t!=='s';press($('tabs'),$('tabs').querySelector(`[data-tab=${t}]`));if(t==='p')drawP();velo();lens()}
+const lens=()=>{const b=$('tabs').querySelector(`[data-tab=${tab}]`);$('lens').style.width=b.offsetWidth+'px';$('lens').style.transform=`translateX(${b.offsetLeft}px)`};lens();addEventListener('resize',lens);
 const suave=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.tab)};
 const press=(g,b)=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -283,7 +305,7 @@ ${mo?F('f-dy','Día de cobro',parseInt(s.d[0]),'inputmode="numeric"'):''}
   const q=num(V('f-q'));if(q===null)return bad('f-q','Escribe un importe válido');snap();
   {Object.assign(s,{name:V('f-nm'),bg:V('f-bg'),fg:V('f-fg'),pay:V('f-py'),off:V('f-of'),q,m:Math.min(12,Math.max(1,parseInt(V('f-m'))||1)),c2:V('f-2'),c3:V('f-3')});if(nw&&S[0]?.w)s.w=[...S[0].w];
    if(mo){const y=Math.min(31,Math.max(1,parseInt(V('f-dy'))||1));s.d=MES.map(m=>y+' '+m)}if(nw)S.push(s)}
-  save();render();if(nw)stage.scrollTop=1e6});}
+  save();render();if(nw){setTab('s');stage.scrollTop=1e6}});}
 function ordDlg(){let saved=false,ok=false;
  open('<h2 tabindex="-1" autofocus style="outline:0">Ordenar suscripciones</h2><p>Arrastra por las rayas o usa las flechas.</p><ul id="ord"></ul><button class="big k" data-x="s">Listo</button>',()=>{ok=true});
  dlg.onclose=()=>{if(saved&&!ok){S=JSON.parse(hist.pop());btns();save();render()}};
@@ -354,13 +376,17 @@ async function fromXlsx(u){
  if(!out.length&&g.size)throw 0;return clean(out)}
 
 /* ---------- GitHub: los datos van a Familias.xlsx de un repositorio privado ---------- */
-const FILE='Familias.xlsx',VIEJO='datos.json',CK='familias-github',ST={no:'Sin conectar',ok:'Sincronizado',sync:'Sincronizando',wait:'Cambios por enviar',off:'Sin conexión: se enviará al volver',err:'Error de sincronización'};
+const nom=c=>c.f||'Familias.xlsx',VIEJO='datos.json',CK='familias-github',ST={no:'Sin conectar',ok:'Sincronizado',sync:'Sincronizando',wait:'Cambios por enviar',off:'Sin conexión: se enviará al volver',err:'Error de sincronización'};
 let cfg=null,st='no',msg='',lastOk=0,timer=0,running=false,again=false,down=false,pushed=0;const oldSha=new Set();
-if(!DEMO)try{cfg=JSON.parse(localStorage.getItem(CK))}catch{}
+/* G: lo escrito en Ajustes; cfg: lo mismo cuando ya está enlazado y funcionando */
+let G={};if(!DEMO)try{G=JSON.parse(localStorage.getItem(CK))||{}}catch{}
+if(G.o&&G.r&&G.t&&!('b' in G))G.k=[G.o,G.r,'',''].join('/').toLowerCase(),G.b='',G.f='';
+if(!G.o)G.o=(/^([\w-]+)\.github\.io$/.exec(location.hostname)||[])[1]||'';G.r??='Familias-datos';G.b??='';G.f??='';G.t??='';
+const saveG=()=>{try{localStorage.setItem(CK,JSON.stringify(G))}catch{}};if(G.t&&G.k===[G.o,G.r,G.b,G.f].join('/').toLowerCase())cfg={...G};
 function drawN(){drawG();const b=$('nube');const t='GitHub: '+(DEMO?'en el boceto no se sincroniza':ST[st]);b.dataset.st=st;b.title=t;b.setAttribute('aria-label',t);
  b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M7 19a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.100A4 4 0 0 1 17.500 19Z"/>${{ok:'<path d="m9 14.500 2.200 2.200 4-4.200"/>',err:'<path d="M12 11.500v3M12 16.800v.1"/>',no:'<path d="M4 4l16 17"/>',off:'<path d="M4 4l16 17"/>',wait:'<path d="M12 17v-4.500m-2 2 2-2 2 2"/>',sync:'<path d="M12 17v-4.500m-2 2 2-2 2 2"/>'}[st]}</svg>`;
  $('vt').textContent=cfg||DEMO?'Todavía no hay ninguna suscripción.':'Conecta con GitHub para ver tus suscripciones en este dispositivo.';$('vb').textContent=cfg||DEMO?'Añadir suscripción':'Conectar con GitHub'}
-$('vb').onclick=()=>cfg||DEMO?svcDlg(-1):conDlg();
+$('vb').onclick=()=>cfg||DEMO?svcDlg(-1):setTab('a');
 const setSt=(x,m='')=>{st=x;msg=m;drawN();if(aviso&&x!=='sync'&&x!=='wait'){aviso=false;toast(x==='ok'?'Sincronizado':x==='off'?'Sin conexión: se enviará al volver':'No se ha podido sincronizar');if(x==='err')setTab('a')}};
 const later=ms=>{clearTimeout(timer);timer=setTimeout(sync,ms)};
 const busy=()=>dlg.open||down||!!rz||!!pin;
@@ -371,19 +397,20 @@ const un64=t=>Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0));
 const fail=m=>Object.assign(new Error(m),{own:true});
 async function api(c,path,opt={}){let r;
  try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(c.o)}/${encodeURIComponent(c.r)}${path}`,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+c.t}})}catch{throw Object.assign(new Error('Sin conexión'),{off:true})}
- if(r.status===401)throw fail('El token no es válido o ha caducado. Crea otro y vuelve a conectar.');
+ if(r.status===401)throw fail('El token no es válido o ha caducado. Crea otro y pégalo en Ajustes.');
  if(r.status===403||r.status===429)throw fail(r.headers.get('x-ratelimit-remaining')==='0'||r.status===429?'GitHub ha limitado las peticiones un rato. Se reintentará solo.':'El token no tiene permiso. Necesita «Contents: Read and write» en ese repositorio.');
  if(r.status>=500)throw fail('GitHub no responde ahora. Se reintentará solo.');return r}
-async function readF(c,file,dec){const r=await api(c,'/contents/'+file);if(r.status===404)return null;if(!r.ok)throw fail('GitHub ha respondido con el error '+r.status+'.');
+const ruta=(c,f)=>'/contents/'+f.split('/').map(encodeURIComponent).join('/'),rama=c=>c.b?{branch:c.b}:{};
+async function readF(c,file,dec){const r=await api(c,ruta(c,file)+(c.b?'?ref='+encodeURIComponent(c.b):''));if(r.status===404)return null;if(!r.ok)throw fail('GitHub ha respondido con el error '+r.status+'.');
  const j=await r.json();let d=null;try{d=await dec(un64(j.content))}catch{}if(!d)throw fail(typeof DecompressionStream==='undefined'?'Este dispositivo necesita una versión más reciente de iOS o del navegador para leer el Excel.':'El archivo '+file+' de GitHub no se puede leer. No se ha tocado nada.');return{sha:j.sha,d}}
 /* si solo está el datos.json de antes, se pasa a Excel, se comprueba y entonces se borra */
-async function getF(c){let f=await readF(c,FILE,fromXlsx);if(f)return f;
+async function getF(c){let f=await readF(c,nom(c),fromXlsx);if(f)return f;
  const v=await readF(c,VIEJO,u=>clean(JSON.parse(new TextDecoder().decode(u))));if(!v)return null;
  const r=await putF(c,txt(v.d),null);if(!r.ok&&r.status!==409&&r.status!==422)throw fail('No se ha podido crear Familias.xlsx (error '+r.status+').');
- for(let n=0;n<4&&!f;n++){if(n)await new Promise(q=>setTimeout(q,700));f=await readF(c,FILE,fromXlsx)}if(!f)throw fail('Familias.xlsx aún no aparece en GitHub. Se reintentará solo.');
- if(r.ok&&txt(f.d)===txt(v.d))try{await api(c,'/contents/'+VIEJO,{method:'DELETE',body:JSON.stringify({message:'Los datos pasan a Familias.xlsx',sha:v.sha})})}catch{}
+ for(let n=0;n<4&&!f;n++){if(n)await new Promise(q=>setTimeout(q,700));f=await readF(c,nom(c),fromXlsx)}if(!f)throw fail('Familias.xlsx aún no aparece en GitHub. Se reintentará solo.');
+ if(r.ok&&txt(f.d)===txt(v.d))try{await api(c,ruta(c,VIEJO),{method:'DELETE',body:JSON.stringify({...rama(c),message:'Los datos pasan a Familias.xlsx',sha:v.sha})})}catch{}
  return f}
-const putF=(c,t,h)=>api(c,'/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Actualizar datos',content:b64(toXlsx(clean(JSON.parse(t)))),...(h?{sha:h}:{})})});
+const putF=(c,t,h)=>api(c,ruta(c,nom(c)),{method:'PUT',body:JSON.stringify({...rama(c),message:'Actualizar datos',content:b64(toXlsx(clean(JSON.parse(t)))),...(h?{sha:h}:{})})});
 
 /* mezcla a tres bandas: lo cambiado aquí se conserva y lo demás viene de GitHub */
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),pick=(b,l,r)=>eq(l,b)?r:l;
@@ -401,7 +428,7 @@ async function sync(){
  try{let ok=false;
   for(let n=0;n<5&&!ok;n++){
    const f=await getF(c);if(cfg!==c)return;
-   if(!f)throw fail('No encuentro Familias.xlsx en '+c.o+'/'+c.r+'. Tus datos siguen en este dispositivo.');
+   if(!f)throw fail('No encuentro '+nom(c)+' en '+c.o+'/'+c.r+'. Tus datos siguen en este dispositivo.');
    if(busy()){setSt('wait');later(1500);return}
    /* recién enviado, GitHub puede devolver unos segundos la versión anterior */
    const vieja=f.sha!==sha&&oldSha.has(f.sha)&&Date.now()-pushed<20000;
@@ -415,34 +442,51 @@ async function sync(){
  }catch(e){if(e.off)setSt('off');else setSt('err',e.own?e.message:'Error inesperado: '+e.message)}
  finally{running=false;if(again)later(300)}}
 function start(){if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
- if(cfg){sync();setInterval(()=>{if(document.visibilityState==='visible')sync()},60000)}
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')drawP();if(document.visibilityState==='visible'||base&&txt(S)!==base)sync()});addEventListener('online',()=>sync())}
+ if(cfg)sync();else if(lleno(G))connect();setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')drawP();if(document.visibilityState==='visible'||base&&txt(S)!==base)sync()});addEventListener('online',()=>cfg?sync():lleno(G)&&connect())}
 
-const copyBox=async()=>{const t=txt(S);try{await navigator.clipboard.writeText(t);toast('Datos copiados')}catch{open(`<h2 tabindex="-1" autofocus style="outline:0">Copiar datos</h2><p>Selecciona todo el texto y cópialo.</p><textarea id="f-cp" readonly></textarea>`,()=>{});$('f-cp').value=t;$('f-cp').select()}};
 const H=t=>`<h2 tabindex="-1" autofocus style="outline:0">${t}</h2>`;
-/* sección GitHub de Ajustes */
-function drawG(){const h=cfg?`<p class="${st==='err'?'er':''}" role="status">${E(msg||ST[st])}${st==='ok'&&lastOk?' a las '+new Date(lastOk).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):''}</p><p>${E(cfg.o)}/${E(cfg.r)}</p>`:'<p>Este dispositivo no está conectado. Conéctalo para guardar los datos y verlos en los demás.</p>',k=cfg?'1':'0',g=$('gh');
- if(g.dataset.k!==k){g.dataset.k=k;g.innerHTML='<div></div>'+(cfg?'<button class="big g" data-x="s">Sincronizar ahora</button><button class="big" data-x="c">Copiar datos (copia de seguridad)</button><button class="big" data-x="n">Cambiar token o repositorio</button><button class="big del" data-x="d">Desconectar este dispositivo</button>':'<button class="big g" data-x="n">Conectar con GitHub</button>')}g.firstChild.innerHTML=h}
-let aviso=false;const ya=()=>{aviso=true;sync()};
-$('gh').onclick=e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(x==='s')ya();if(x==='c')copyBox();if(x==='n')conDlg();
- if(x==='d')ask('¿Desconectar este dispositivo?',txt(S)===base?'Se borrarán los datos de aquí. En GitHub siguen guardados.':'Hay cambios sin enviar que se perderán. Lo que ya está en GitHub sigue guardado.',()=>{try{localStorage.removeItem(CK);localStorage.removeItem(KEY)}catch{}location.reload()},'Desconectar')};
-/* la nube sincroniza; si no se puede, lleva a Ajustes, donde se explica */
-$('nube').onclick=()=>cfg?ya():setTab('a');
-function conDlg(){const u=cfg?.o||(/^([\w-]+)\.github\.io$/.exec(location.hostname)||[])[1]||'';
- open(H('Conectar con GitHub')+`<p id="f-er">Los datos se guardan en tu repositorio privado.</p>${F('f-u','Usuario de GitHub',u,'autocapitalize="none" autocorrect="off" spellcheck="false"')}${F('f-r','Repositorio de datos',cfg?.r||'Familias-datos','autocapitalize="none" autocorrect="off" spellcheck="false"')}<label>Token<input id="f-t" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="big g" data-x="s">Conectar</button>`,()=>{
-  for(const [i,m] of[['f-u','Escribe tu usuario'],['f-r','Escribe el repositorio'],['f-t','Pega el token']])if(!V(i))return bad(i,m);
-  const c={o:V('f-u'),r:V('f-r'),t:V('f-t')},er=$('f-er'),bt=dlg.querySelector('[data-x=s]');er.className='';er.textContent='Comprobando…';bt.disabled=true;
-  (async()=>{try{const r=await api(c,'');if(r.status===404)throw fail('No encuentro '+c.o+'/'+c.r+'. Revisa el nombre y que el token tenga acceso a ese repositorio.');if(!r.ok)throw fail('GitHub ha respondido con el error '+r.status+'.');
-    if((await r.json()).private===false)throw fail('Ese repositorio es público y cualquiera vería los datos. Hazlo privado y vuelve a probar.');
-    const f=await getF(c);if(!er.isConnected||!dlg.open)return;
-    if(!f)return firstDlg(c);
-    const mismo=cfg&&cfg.o===c.o&&cfg.r===c.r&&base;
-    if(!mismo&&S.length&&txt(S)!==txt(f.d))return open(H('Ya hay datos en GitHub')+'<p>Este dispositivo tiene otros distintos. ¿Con cuáles te quedas?</p><button class="big g" data-x="g">Usar los de GitHub</button><button class="big" data-x="l">Sustituirlos por los de aquí</button>',x=>{link(c,x==='g'?null:f)});
-    dlg.close();link(c,mismo?1:null)}
-   catch(e){if(!er.isConnected)return;er.className='er';er.textContent=e.off?'No hay conexión con GitHub. Revisa internet y vuelve a probar.':e.message;bt.disabled=false}})();return false})}
-/* m: null = quedarse con GitHub, 1 = seguir como estaba, archivo = sustituirlo por lo de aquí */
+/* ---------- sección GitHub de Ajustes, igual que en Gastos ---------- */
+const hora=d=>d.toLocaleDateString('es-ES')+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),fijo=c=>[c.o,c.r,c.b,c.f].join('/').toLowerCase(),lleno=c=>!!(c.o&&c.r&&c.t);
+function drawG(){const t=msg||(st==='ok'&&lastOk?'Sincronizado · '+hora(new Date(lastOk)):st==='no'?'Sin configurar · los datos solo están en este dispositivo':ST[st]);
+ $('ghs').innerHTML=`<i class="${({ok:'ok',err:'ko',sync:'sy',wait:'bu',off:'bu'})[st]||''}"></i><span>${E(t)}</span>`}
+const CAMPOS={gu:'o',gr:'r',gb:'b',gf:'f',gt:'t'};
+for(const i in CAMPOS){$(i).value=G[CAMPOS[i]]||'';$(i).addEventListener('change',()=>{for(const j in CAMPOS)G[CAMPOS[j]]=$(j).value.trim();saveG();enlazar()});
+ $(i).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});$(i).addEventListener('blur',()=>setTimeout(()=>{if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))scrollTo(0,0)},80))}
+/* al rellenar los campos: si es el repositorio de siempre, sincroniza; si es nuevo, se comprueba antes */
+function enlazar(){cfg=null;$('diag').hidden=true;if(!lleno(G)){setSt('no');return}if(G.k===fijo(G)){cfg={...G};sync();return}connect()}
+let nc=0;async function connect(){const n=++nc,c={...G};setSt('sync');
+ try{const r=await api(c,'');if(n!==nc)return;if(r.status===404)throw fail('No encuentro '+c.o+'/'+c.r+' o el token no tiene acceso a ese repositorio.');if(!r.ok)throw fail('GitHub ha respondido con el error '+r.status+'.');
+  if((await r.json()).private===false)throw fail('Ese repositorio es público y cualquiera vería los datos. Usa uno privado.');
+  const f=await getF(c);if(n!==nc)return;
+  if(!f){setSt('err',nom(c)+' aún no existe en el repositorio. Toca la nube para crearlo.');return firstDlg(c)}
+  if(S.length&&txt(S)!==txt(f.d)){setSt('err','Elige con qué datos quedarte: toca la nube.');return open(H('Ya hay datos en GitHub')+'<p>Este dispositivo tiene otros distintos. ¿Con cuáles te quedas?</p><button class="big g" data-x="g">Usar los de GitHub</button><button class="big" data-x="l">Sustituirlos por los de aquí</button>',x=>{link(c,x==='g'?null:f)})}
+  link(c,null)}
+ catch(e){if(n===nc)setSt(e.off?'off':'err',e.off?'No hay conexión con GitHub. Se reintentará al volver.':e.message)}}
+/* m: null = quedarse con GitHub, 1 = ya está igual, archivo = sustituirlo por lo de aquí */
 function link(c,m){if(m===null){base=null;sha=null}else if(m!==1){base=txt(m.d);sha=m.sha}
- const was=cfg;cfg=c;try{localStorage.setItem(CK,JSON.stringify(c))}catch{}store();later(250);toast('Conectado con GitHub');if(!was)setInterval(()=>{if(document.visibilityState==='visible')sync()},60000)}
+ G.k=fijo(c);cfg={...c,k:G.k};saveG();store();later(250);toast('Conectado con GitHub')}
+/* la nube sincroniza; si no se puede, lleva a Ajustes, donde se explica */
+let aviso=false;$('nube').onclick=()=>{if(cfg){aviso=true;sync()}else{setTab('a');if(lleno(G))enlazar()}};
+$('bx').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([toXlsx(clean(S))],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=nom(G).split('/').pop();document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Excel descargado')};
+$('bd').onclick=async()=>{const box=$('diag'),b=$('bd'),c={...G},L=[];box.hidden=false;b.disabled=true;
+ const add=(s,t,d='')=>{L.push([s,t,d]);box.innerHTML=L.map(([s,t,d])=>`<div class="dg"><i class="${s}">${({ok:'✓',ko:'✕',wa:'!'})[s]}</i><div><b>${E(t)}</b>${d?`<small>${E(d)}</small>`:''}</div></div>`).join('')};
+ const u=`https://api.github.com/repos/${encodeURIComponent(c.o)}/${encodeURIComponent(c.r)}`,get=x=>fetch(x,{headers:{Authorization:'Bearer '+c.t,Accept:'application/vnd.github+json'},cache:'no-store'});
+ try{if(!navigator.onLine)return add('ko','Conexión a internet','El dispositivo está sin conexión.');add('ok','Conexión a internet');
+  if(!lleno(c))return add('ko','Configuración','Falta rellenar '+[!c.o&&'usuario',!c.r&&'repositorio',!c.t&&'token'].filter(Boolean).join(', ')+'.');
+  let r=await get('https://api.github.com/user');if(!r.ok)return add('ko','Token',r.status===401?'El token no es válido o ha caducado. Crea uno nuevo en GitHub.':`GitHub respondió ${r.status}.`);
+  const me=(await r.json()).login;add('ok','Token',`Válido · usuario ${me}`+(me.toLowerCase()!==c.o.toLowerCase()?` (ojo: en Usuario pusiste «${c.o}»)`:''));
+  r=await get(u);if(!r.ok)return add('ko','Repositorio',r.status===404?`No encuentro «${c.o}/${c.r}» o el token no tiene acceso a él.`:`GitHub respondió ${r.status}.`);
+  const j=await r.json();if(j.permissions&&!j.permissions.push)add('ko','Repositorio',`${j.full_name} · el token no tiene permiso de escritura (Contents: Read and write).`);else add(j.private?'ok':'wa','Repositorio',`${j.full_name} · ${j.private?'privado':'PÚBLICO: cualquiera puede ver tu Excel'}`);
+  const ra=c.b||j.default_branch||'main';r=await get(`${u}/branches/${encodeURIComponent(ra)}`);if(!r.ok)return add('ko','Rama',`No existe la rama «${ra}».`);add('ok','Rama',ra);
+  const f=await readF(c,nom(c),async x=>({n:x.length,d:await fromXlsx(x)}));
+  if(!f)add('wa','Archivo',`No existe «${nom(c)}» todavía. Se creará al sincronizar.`);
+  else{let q='';try{r=await get(`${u}/commits?path=${encodeURIComponent(nom(c))}&sha=${encodeURIComponent(ra)}&per_page=1`);if(r.ok){const k=(await r.json())[0];if(k)q=' · actualizado '+hora(new Date(k.commit.committer.date))}}catch{}
+   add('ok','Archivo',`${nom(c)} · ${(f.d.n/1024).toFixed(1).replace('.',',')} KB${q}`);
+   const w=base!==null&&txt(S)!==base;add(f.d.d.length===S.length||w?'ok':'wa','Datos',`${f.d.d.length} suscripciones en GitHub · ${S.length} en este dispositivo${w?' · cambios pendientes de subir':''}`)}
+  if(cfg){while(running)await new Promise(q=>setTimeout(q,150));await sync();add(st==='ok'?'ok':st==='wait'?'wa':'ko','Sincronización',st==='ok'?'Todo correcto':msg||ST[st])}
+  else{add('wa','Sincronización','Este dispositivo aún no está enlazado con esos datos.');enlazar();box.hidden=false}
+ }catch(e){add('ko','Error',e.own?e.message:'No se pudo contactar con GitHub.')}finally{b.disabled=false}};
 function firstDlg(c){open(H('Primera vez')+`<p id="f-er">El repositorio está vacío. Pega los datos que copiaste del boceto.</p><label>Datos<textarea id="f-js" autocomplete="off" spellcheck="false"></textarea></label><button class="big g" data-x="p">Guardar en GitHub</button>${S.length?'<button class="big" data-x="l">Usar los de este dispositivo</button>':'<button class="big" data-x="v">Empezar sin datos</button>'}`,x=>{
   let d=x==='l'?S:x==='v'?[]:null;if(x==='p'){try{d=clean(JSON.parse($('f-js').value))}catch{}if(!d)return bad('f-js','Ese texto no son los datos del boceto. Cópialos otra vez enteros.')}
   const er=$('f-er'),bs=dlg.querySelectorAll('.big');er.className='';er.textContent='Guardando…';bs.forEach(b=>b.disabled=true);
