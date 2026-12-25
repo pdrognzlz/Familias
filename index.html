@@ -142,7 +142,7 @@ function render(){
 <table><colgroup>${wid(s).map(w=>`<col style="width:${w}px">`).join('')}${'<col>'.repeat(12)}</colgroup>
 <thead><tr>${['NOMBRE',s.c2,s.c3].map((t,k)=>`<th>${E(t)}<span class="rz" data-r="${i},${k}"></span></th>`).join('')}${s.d.map((d,c)=>`<th class="${c===nx?'nx':''}"><button class="${d.length>7?'l':''}" data-h="${i},${c}" aria-label="Columna ${E(d)||'sin fecha'}">${E(d)}</button></th>`).join('')}</tr></thead>
 <tbody>${s.p.map((p,r)=>`<tr>${['n','a','b'].map((k,j)=>`<td><button class="t ${p[k].length*7>wid(s)[j]-5?'sm':''}" data-p="${i},${r}" title="${E(p[k])}">${E(p[k])}</button></td>`).join('')}${p.c.map((_,c)=>`<td><button class="c" data-c="${i},${r},${c}"><span></span></button></td>`).join('')}</tr>`).join('')}</tbody>
-<tfoot><tr><td colspan="3"><button data-a="${i}">+ Añadir persona</button></td>${s.d.map((_,c)=>`<td data-sum="${i},${c}"></td>`).join('')}</tr></tfoot></table></section>`}).join('')+'<p id="foot">Familias v0.0.9, creada por Pedro González.</p>';
+<tfoot><tr><td colspan="3"><button data-a="${i}">+ Añadir persona</button></td>${s.d.map((_,c)=>`<td data-sum="${i},${c}"></td>`).join('')}</tr></tfoot></table></section>`}).join('')+'<p id="foot">Familias v0.1.0, creada por Pedro González.</p>';
  setW();paint();layout()}
 function paint(){
  sheet.querySelectorAll('.c').forEach(b=>{const [i,r,c]=b.dataset.c.split(',').map(Number),v=S[i].p[r].c[c];b.classList.toggle('p',v==='p');b.firstChild.textContent=typeof v==='number'?eur(v):'';
@@ -253,8 +253,61 @@ const modo=()=>window.modo.get(),mic=m=>`<svg viewBox="0 0 24 24" aria-hidden="t
 const drawM=()=>{$('modo').innerHTML=mic(modo());$('modo').setAttribute('aria-label','Apariencia: '+MODOS[modo()][0])};
 $('modo').onclick=()=>open('<h2 tabindex="-1" autofocus style="outline:0">Apariencia</h2><p>Automático sigue el modo de tu dispositivo.</p>'+Object.keys(MODOS).map(m=>`<button class="big mo ${m===modo()?'k':''}" data-x="${m}" aria-pressed="${m===modo()}">${mic(m)}${MODOS[m][0]}</button>`).join(''),m=>{window.modo.set(m);drawM()});
 drawM();
-/* ---------- GitHub: los datos van a datos.json de un repositorio privado ---------- */
-const FILE='datos.json',CK='familias-github',ST={no:'Sin conectar',ok:'Sincronizado',sync:'Sincronizando',wait:'Cambios por enviar',off:'Sin conexión: se enviará al volver',err:'Error de sincronización'};
+/* ---------- Familias.xlsx: se escribe y se lee aquí mismo, sin librerías ----------
+   Mismo formato que el Excel original. La columna R, oculta, lleva lo que la app necesita (identificadores, importe, periodo). */
+const X=t=>T(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),COL='ABCDEFGHIJKLMNOPQR';
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
+function zip(files){const en=new TextEncoder(),out=[],cd=[];let off=0;const H=(n,f)=>{const v=new DataView(new ArrayBuffer(n));f.forEach(([o,s,x])=>s===2?v.setUint16(o,x,true):v.setUint32(o,x,true));return new Uint8Array(v.buffer)};
+ for(const [name,t] of files){const n=en.encode(name),d=en.encode(t);let c=~0;for(const b of d)c=CRC[(c^b)&255]^c>>>8;c=~c>>>0;
+  const h=[[0,4,0x04034b50],[4,2,20],[6,2,0x800],[12,2,0x21],[14,4,c],[18,4,d.length],[22,4,d.length],[26,2,n.length]];out.push(H(30,h),n,d);
+  cd.push(H(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[8,2,0x800],[14,2,0x21],[16,4,c],[20,4,d.length],[24,4,d.length],[28,2,n.length],[42,4,off]]),n);off+=30+n.length+d.length}
+ const cs=cd.reduce((a,x)=>a+x.length,0),all=[...out,...cd,H(22,[[0,4,0x06054b50],[8,2,files.length],[10,2,files.length],[12,4,cs],[16,4,off]])],r=new Uint8Array(off+cs+22);let p=0;for(const x of all){r.set(x,p);p+=x.length}return r}
+async function unzip(u){const v=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+ const m={};let p=v.getUint32(e+16,true);for(let n=v.getUint16(e+10,true);n--;){const me=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),lo=v.getUint32(p+42,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)),s=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);
+  m[name]={me,d:u.subarray(s,s+cs)};p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+ return async n=>{const f=m[n];if(!f)return null;const t=f.me?await new Response(new Blob([f.d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(f.d);return new DOMParser().parseFromString(t,'application/xml')}}
+
+function toXlsx(L){
+ const fonts=['<font><sz val="11"/><name val="Calibri"/></font>','<font><b/><sz val="11"/><name val="Calibri"/></font>'],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+ const add=(a,x)=>{let i=a.indexOf(x);if(i<0)i=a.push(x)-1;return i},rgb=h=>'FF'+(/^#[0-9a-f]{6}$/i.test(h)?h.slice(1).toUpperCase():'000000'),fill=h=>add(fills,`<fill><patternFill patternType="solid"><fgColor rgb="${rgb(h)}"/><bgColor indexed="64"/></patternFill></fill>`);
+ const sty=(f,bg,bd,fmt,al='center')=>add(xfs,`<xf numFmtId="${fmt}" fontId="${f}" fillId="${bg?fill(bg):0}" borderId="${bd}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${al}" vertical="center"/></xf>`);
+ const sH=sty(1,'#BFBFBF',1,49),sT=sty(0,'',1,49),sM=sty(1,'',1,164),sY=sty(1,'#FFFF00',1,164),sS=sty(1,'#D9D9D9',1,164);
+ const rows=[],mer=[],str=(c,r,t,s=0)=>`<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(t)}</t></is></c>`,row=(r,h,x)=>rows.push(`<row r="${r}" ht="${h}" customHeight="1">${x}</row>`);let r=2;
+ for(const s of L){const f1=add(fonts,`<font><b/><sz val="18"/><color rgb="${rgb(s.fg)}"/><name val="Calibri"/></font>`),f2=add(fonts,`<font><sz val="11"/><color rgb="${rgb(s.fg)}"/><name val="Calibri"/></font>`),a=sty(f1,s.bg,0,49),b=sty(f2,s.bg,0,49),fillr=(r,st)=>[...COL.slice(2,16)].map(c=>`<c r="${c}${r}" s="${st}"/>`).join('');
+  const meta={id:s.id,q:s.q,m:s.m,bg:s.bg,fg:s.fg};if(s.w)meta.w=s.w;
+  row(r,26,str('B',r,s.name,a)+fillr(r,a)+str('R',r,JSON.stringify(meta)));mer.push(`B${r}:P${r}`);r++;
+  row(r,18,str('B',r,`Pago por usuario: ${s.pay}  |  Pago oficial: ${s.off}`,b)+fillr(r,b));mer.push(`B${r}:P${r}`);r++;
+  row(r,19,['NOMBRE',s.c2,s.c3,...s.d].map((t,i)=>str(COL[i+1],r,t,sH)).join(''));r++;const z=r;
+  for(const p of s.p){row(r,17,str('B',r,p.n,sT)+str('C',r,p.a,sT)+str('D',r,p.b,sT)+p.c.map((v,i)=>{const c=COL[i+4]+r;return typeof v==='number'?`<c r="${c}" s="${sM}"><v>${v}</v></c>`:`<c r="${c}" s="${v==='p'?sY:sM}"/>`}).join('')+str('R',r,(p.me?'*':'')+p.id));r++}
+  row(r,17,Array.from({length:12},(_,i)=>{const c=COL[i+4],n=s.p.reduce((a,p)=>a+(+p.c[i]||0),0);return`<c r="${c}${r}" s="${sS}">${s.p.length?`<f>SUM(${c}${z}:${c}${r-1})</f>`:''}<v>${Math.round(n*100)/100}</v></c>`}).join(''));r+=2}
+ const w=L.reduce((a,s)=>wid(s).map((x,i)=>Math.max(x,a[i])),[...W0]),cw=[[1,1,2.7],...w.map((x,i)=>[i+2,i+2,(x/7).toFixed(2)]),[5,16,11],[17,17,2.7]],h='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',ns='http://schemas.openxmlformats.org/',M=ns+'spreadsheetml/2006/main',RL=ns+'officeDocument/2006/relationships',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ const bd=['left','right','top','bottom'].map(k=>`<${k} style="thin"><color rgb="FF000000"/></${k}>`).join('');
+ return zip([['[Content_Types].xml',`${h}<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`],
+  ['_rels/.rels',`${h}<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${RL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',`${h}<workbook xmlns="${M}" xmlns:r="${RL}"><sheets><sheet name="Familias" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`${h}<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${RL}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${RL}/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',`${h}<styleSheet xmlns="${M}"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00\\ &quot;€&quot;"/></numFmts><fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${bd}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+  ['xl/worksheets/sheet1.xml',`${h}<worksheet xmlns="${M}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${cw.map(([a,b,x])=>`<col min="${a}" max="${b}" width="${x}" customWidth="1"/>`).join('')}<col min="18" max="18" width="9" hidden="1" customWidth="1"/></cols><sheetData>${rows.join('')}</sheetData>${mer.length?`<mergeCells count="${mer.length}">${mer.map(x=>`<mergeCell ref="${x}"/>`).join('')}</mergeCells>`:''}<pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>`]])}
+
+async function fromXlsx(u){
+ const get=await unzip(u),all=(n,t)=>[...n.getElementsByTagNameNS('*',t)],wb=await get('xl/workbook.xml'),rel=await get('xl/_rels/workbook.xml.rels'),sheets=all(wb,'sheet'),sh=sheets.find(x=>x.getAttribute('name')==='Familias')||sheets[0];
+ const rid=[...sh.attributes].find(a=>a.localName==='id'&&a.name!=='sheetId').value,tg=all(rel,'Relationship').find(x=>x.getAttribute('Id')===rid).getAttribute('Target'),ws=await get(tg[0]==='/'?tg.slice(1):'xl/'+tg);
+ const tx=n=>all(n,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join(''),ss=await get('xl/sharedStrings.xml'),SS=ss?all(ss,'si').map(tx):[],sd=await get('xl/styles.xml');
+ const col=f=>{const c=all(f,'fgColor')[0],p=all(f,'patternFill')[0];return p?.getAttribute('patternType')==='solid'&&c?.getAttribute('rgb')?.slice(-6)||''},FL=sd?all(all(sd,'fills')[0],'fill').map(col):[],XF=sd?all(all(sd,'cellXfs')[0],'xf').map(x=>FL[+x.getAttribute('fillId')]||''):[];
+ const yel=h=>{const n=parseInt(h,16);return h&&n>>16>220&&(n>>8&255)>190&&(n&255)<150},g=new Map();let max=0;
+ for(const c of all(ws,'c')){const [,l,n]=/^([A-Z]+)(\d+)$/.exec(c.getAttribute('r')),t=c.getAttribute('t'),v=all(c,'v')[0]?.textContent;max=Math.max(max,+n);
+  g.set(l+n,{v:t==='inlineStr'?tx(c):t==='s'?SS[+v]:v===undefined||v===''||t==='e'?null:t==='str'||t==='b'?v:+v,f:XF[+c.getAttribute('s')]||''})}
+ const V=(l,n)=>g.get(l+n)?.v??null,Tx=(l,n)=>T(V(l,n)),mon=v=>typeof v==='number'?v:typeof v==='string'&&/\d/.test(v)?num(v):null,out=[],ids=new Set(),uniq=(i,S)=>{let k=i,n=2;while(S.has(k))k=i+'_'+n++;S.add(k);return k};
+ const fecha=v=>{if(typeof v!=='number')return T(v);const d=new Date(Math.round((v-25569)*864e5)),p=n=>String(n).padStart(2,'0');return`${p(d.getUTCDate())}/${p(d.getUTCMonth()+1)}/${d.getUTCFullYear()}`};
+ for(let r=3;r<=max;r++){if(Tx('B',r).trim().toUpperCase()!=='NOMBRE'||!T(V('B',r-2)))continue;
+  let m={};try{m=JSON.parse(Tx('R',r-2))||{}}catch{}const sub=/^\s*Pago por usuario:\s?(.*?)\s*\|\s*Pago \w+:\s?(.*)$/i.exec(Tx('B',r-1)),name=Tx('B',r-2),f=g.get('B'+(r-2)).f,P=new Set(),mo=[...COL.slice(4,16)];
+  const s={id:uniq(T(m.id||'s_'+name),ids),name,bg:m.bg||(f?'#'+f.toLowerCase():'#404040'),fg:m.fg||'#ffffff',pay:sub?sub[1]:Tx('B',r-1),off:sub?sub[2]:'',c2:Tx('C',r),c3:Tx('D',r),d:mo.map(c=>fecha(V(c,r))),p:[]};if(m.w)s.w=m.w;
+  for(let k=r+1;k<=max&&(Tx('B',k).trim()||Tx('R',k));k++){const i=Tx('R',k),me=i[0]==='*';s.p.push({id:uniq((me?i.slice(1):i)||'p_'+Tx('B',k),P),n:Tx('B',k),a:Tx('C',k),b:Tx('D',k),me:me?1:0,c:mo.map(c=>{const x=g.get(c+k),n=mon(x?.v);return n!==null?Math.round(n*100)/100:yel(x?.f)?'p':null})})}
+  s.m=+m.m||+(/cada (\d+) mes/i.exec(s.pay)||[])[1]||1;s.q=typeof m.q==='number'?m.q:s.p.flatMap(p=>p.c).filter(v=>typeof v==='number').at(-1)||0;out.push(s)}
+ if(!out.length&&g.size)throw 0;return clean(out)}
+
+/* ---------- GitHub: los datos van a Familias.xlsx de un repositorio privado ---------- */
+const FILE='Familias.xlsx',VIEJO='datos.json',CK='familias-github',ST={no:'Sin conectar',ok:'Sincronizado',sync:'Sincronizando',wait:'Cambios por enviar',off:'Sin conexión: se enviará al volver',err:'Error de sincronización'};
 let cfg=null,st='no',msg='',lastOk=0,timer=0,running=false,again=false,down=false,pushed=0;const oldSha=new Set();
 if(!DEMO)try{cfg=JSON.parse(localStorage.getItem(CK))}catch{}
 function drawN(){const b=$('nube');if(!b)return;const t='GitHub: '+(DEMO?'en el boceto no se sincroniza':ST[st]);b.dataset.st=st;b.title=t;b.setAttribute('aria-label',t);
@@ -266,17 +319,24 @@ const later=ms=>{clearTimeout(timer);timer=setTimeout(sync,ms)};
 const busy=()=>dlg.open||down||!!rz||!!pin;
 for(const [n,v] of[['pointerdown',true],['pointerup',false],['pointercancel',false]])document.addEventListener(n,()=>down=v,true);
 
-const b64=t=>{let b='';new TextEncoder().encode(t).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
-const un64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const b64=u=>{let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
+const un64=t=>Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0));
 const fail=m=>Object.assign(new Error(m),{own:true});
 async function api(c,path,opt={}){let r;
  try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(c.o)}/${encodeURIComponent(c.r)}${path}`,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+c.t}})}catch{throw Object.assign(new Error('Sin conexión'),{off:true})}
  if(r.status===401)throw fail('El token no es válido o ha caducado. Crea otro y vuelve a conectar.');
  if(r.status===403||r.status===429)throw fail(r.headers.get('x-ratelimit-remaining')==='0'||r.status===429?'GitHub ha limitado las peticiones un rato. Se reintentará solo.':'El token no tiene permiso. Necesita «Contents: Read and write» en ese repositorio.');
  if(r.status>=500)throw fail('GitHub no responde ahora. Se reintentará solo.');return r}
-async function getF(c){const r=await api(c,'/contents/'+FILE);if(r.status===404)return null;if(!r.ok)throw fail('GitHub ha respondido con el error '+r.status+'.');
- const j=await r.json();let d=null;try{d=clean(JSON.parse(un64(j.content)))}catch{}if(!d)throw fail('El archivo datos.json de GitHub no se puede leer. No se ha tocado nada.');return{sha:j.sha,d}}
-const putF=(c,t,h)=>api(c,'/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Actualizar datos',content:b64(t),...(h?{sha:h}:{})})});
+async function readF(c,file,dec){const r=await api(c,'/contents/'+file);if(r.status===404)return null;if(!r.ok)throw fail('GitHub ha respondido con el error '+r.status+'.');
+ const j=await r.json();let d=null;try{d=await dec(un64(j.content))}catch{}if(!d)throw fail(typeof DecompressionStream==='undefined'?'Este dispositivo necesita una versión más reciente de iOS o del navegador para leer el Excel.':'El archivo '+file+' de GitHub no se puede leer. No se ha tocado nada.');return{sha:j.sha,d}}
+/* si solo está el datos.json de antes, se pasa a Excel, se comprueba y entonces se borra */
+async function getF(c){let f=await readF(c,FILE,fromXlsx);if(f)return f;
+ const v=await readF(c,VIEJO,u=>clean(JSON.parse(new TextDecoder().decode(u))));if(!v)return null;
+ const r=await putF(c,txt(v.d),null);if(!r.ok&&r.status!==409&&r.status!==422)throw fail('No se ha podido crear Familias.xlsx (error '+r.status+').');
+ for(let n=0;n<4&&!f;n++){if(n)await new Promise(q=>setTimeout(q,700));f=await readF(c,FILE,fromXlsx)}if(!f)throw fail('Familias.xlsx aún no aparece en GitHub. Se reintentará solo.');
+ if(r.ok&&txt(f.d)===txt(v.d))try{await api(c,'/contents/'+VIEJO,{method:'DELETE',body:JSON.stringify({message:'Los datos pasan a Familias.xlsx',sha:v.sha})})}catch{}
+ return f}
+const putF=(c,t,h)=>api(c,'/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Actualizar datos',content:b64(toXlsx(clean(JSON.parse(t)))),...(h?{sha:h}:{})})});
 
 /* mezcla a tres bandas: lo cambiado aquí se conserva y lo demás viene de GitHub */
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),pick=(b,l,r)=>eq(l,b)?r:l;
@@ -294,7 +354,7 @@ async function sync(){
  try{let ok=false;
   for(let n=0;n<5&&!ok;n++){
    const f=await getF(c);if(cfg!==c)return;
-   if(!f)throw fail('No encuentro datos.json en '+c.o+'/'+c.r+'. Tus datos siguen en este dispositivo.');
+   if(!f)throw fail('No encuentro Familias.xlsx en '+c.o+'/'+c.r+'. Tus datos siguen en este dispositivo.');
    if(busy()){setSt('wait');later(1500);return}
    /* recién enviado, GitHub puede devolver unos segundos la versión anterior */
    const vieja=f.sha!==sha&&oldSha.has(f.sha)&&Date.now()-pushed<20000;
