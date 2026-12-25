@@ -44,7 +44,7 @@ header::after{content:'';position:absolute;left:0;right:0;top:100%;height:30px;p
 
 <style>
 #area{flex:1;min-height:0;position:relative;margin:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}#stage{position:absolute;inset:0;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#wrap{margin:0 auto;overflow:hidden;position:relative}
+#stage[inert]{visibility:hidden}#wrap{margin:0 auto;overflow:hidden;position:relative}
 #sheet{width:1280px;padding:4px 20px 0;transform-origin:0 0;position:absolute;left:0;top:0;-webkit-text-size-adjust:none}
 .svc{border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:22px;box-shadow:0 0 0 1px var(--ring),0 1px 2px #0002,0 8px 24px #00000012}
 .top{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:7px 20px 8px;text-align:left}
@@ -72,7 +72,6 @@ tfoot button{font-weight:600;color:var(--mut);text-align:left;padding-left:16px}
 @media(hover:hover) and (pointer:fine){.tab:hover{color:var(--blu)}#add:hover{background:color-mix(in srgb,var(--grn) 82%,#000)}}
 .seg{display:flex;gap:4px}.seg button{flex:1;height:46px;border-radius:22px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--act);color:var(--on)}
-.st #kp[aria-pressed=true]{background:var(--yel);color:#17171a}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:4;background:#17171a;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 1px #fff3;pointer-events:none;opacity:0;transition:opacity .2s}#toast.on{opacity:1}
 dialog{border:0;border-radius:28px;padding:20px;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0007}
 /* aparición de las ventanas */
@@ -85,7 +84,7 @@ dialog.in{animation:sale .36s cubic-bezier(.2,1.25,.35,1) both}dialog[open]::bac
 #dock{bottom:max(8px,calc(env(safe-area-inset-bottom) - 10px))}}
 #shut{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}#shut button{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;display:grid;place-items:center}#shut svg{width:32px;height:32px;border-radius:16px;background:var(--sum);stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;padding:3px}
 #ord{list-style:none;margin:0;padding:0}#ord li{display:flex;align-items:center;gap:4px;height:54px;border-radius:16px;padding-left:4px;background:var(--card)}#ord li.on{background:var(--sum)}#ord b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:6px}#ord button{flex:none;width:44px;height:44px;border-radius:22px;display:grid;place-items:center}#ord button:disabled{opacity:.25}#ord svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ord .gr{touch-action:none;cursor:grab;color:var(--mut)}#ord i{flex:none;width:14px;height:30px;border-radius:7px}
-dialog h2{padding-right:40px;margin:0;font-size:21px;line-height:1.2}dialog p{margin:4px 0 14px;color:var(--mut);font-size:15px}
+dialog h2:focus-visible{outline:0}dialog h2{padding-right:40px;margin:0;font-size:21px;line-height:1.2}dialog p{margin:4px 0 14px;color:var(--mut);font-size:15px}
 .st{background:var(--sum);border-radius:26px;padding:4px;margin-bottom:12px}
 label{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}
 label input:not([type=checkbox]){display:block;width:100%;height:46px;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:0 13px;font-size:16px}
@@ -94,14 +93,14 @@ label input[type=color]{padding:5px}label.ck{display:flex;gap:10px;align-items:c
 .big{display:block;width:100%;min-height:48px;border-radius:24px;font-weight:600;background:var(--sum);margin-top:8px}.big.y{background:var(--yel);color:#17171a}.big.k{background:var(--act);color:var(--on)}.big.g{background:var(--grn);color:var(--ong)}.big.del{background:var(--rjo);color:#fff}
 /* ratón encima y pulsación */
 button,#shut svg,.c span{transition:transform .13s ease-out,box-shadow .13s ease-out,background-color .13s ease-out}
-@media(hover:hover) and (pointer:fine){:is(.ib,.chip,.seg button,.big,.top,th button,#ord button):not(:disabled):hover,#shut button:hover svg{box-shadow:inset 0 0 0 200px var(--tint)}}
-:is(.ib,.chip,.seg button,#ord button,th button,#shut button).dn{transform:scale(.9)}.big.dn{transform:scale(.95)}:is(.top,td .t,tfoot button).dn{transform:scale(.985)}.c.dn span{transform:scale(.82)}
-:is(.ib,.chip,.seg button,.big,.top,th button,#ord button).dn,#shut button.dn svg{box-shadow:inset 0 0 0 200px var(--tint)}
+@media(hover:hover) and (pointer:fine){:is(.ib,.seg button,.big,.top,th button,#ord button):not(:disabled):hover,#shut button:hover svg{box-shadow:inset 0 0 0 200px var(--tint)}}
+:is(.ib,.seg button,#ord button,th button,#shut button).dn{transform:scale(.9)}.big.dn{transform:scale(.95)}:is(.top,td .t,tfoot button).dn{transform:scale(.985)}.c.dn span{transform:scale(.82)}
+:is(.ib,.seg button,.big,.top,th button,#ord button).dn,#shut button.dn svg{box-shadow:inset 0 0 0 200px var(--tint)}
 :root[data-modo=dark] :is(.big.y,.big.k,.big.g,.big.del,.big.b,.seg [aria-pressed=true],th.nx button){--tint:#00000038}
 .c.dn span,td .t.dn{background:var(--hov)}.c.p.dn span{background:#f2d000}
 .mo svg,.or svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pg{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);padding:6px 16px 130px}.pg>div{max-width:640px;margin:0 auto}.pg h2{font-size:28px;line-height:1.1;margin:4px 4px 14px}
-.box{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--ring),0 1px 2px #0002;overflow:hidden;margin-bottom:18px}.box.pad{padding:16px}.box h3{margin:0 0 10px;font-size:18px}.box p{margin:0 0 6px;color:var(--mut);font-size:15px}.box p.er{color:var(--red);font-weight:600}
+.box{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--ring),0 1px 2px #0002;overflow:hidden;margin-bottom:18px}.box.pad{padding:16px}.box p{margin:0 0 6px;color:var(--mut);font-size:15px}
 .pa{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:9px 14px;text-align:left}.pa+.pa{border-top:1px solid var(--line)}.pa i{flex:none;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;font-weight:800;font-size:19px;font-style:normal;box-shadow:0 0 0 1px var(--ring)}
 .pa>span{flex:1;min-width:0}.pa b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.pa small{display:block;font-size:14px;color:var(--mut);line-height:1.35}.pa em{display:inline-block;margin-top:5px;font-style:normal;font-weight:700;font-size:14px;background:var(--yel);color:#17171a;padding:2px 10px;border-radius:11px}
 .pa .fe{flex:none;text-align:right}.pa .fe b{white-space:nowrap}.pa em{white-space:nowrap}@media(max-width:600px){.pa .fe b{font-size:15px}.pa em{font-size:13px;padding:2px 8px}}
@@ -114,7 +113,6 @@ button,#shut svg,.c span{transition:transform .13s ease-out,box-shadow .13s ease
 #aj .st{margin:0}#aj .st button{padding:0 5px;gap:6px;flex:1 1 auto}
 #vacio{position:absolute;left:0;right:0;top:34%;text-align:center;padding:0 24px}#vacio p{margin:0 0 14px;color:var(--mut)}#vacio .big{width:auto;padding:0 26px;display:inline-block}
 dialog p.er{color:var(--red);font-weight:600}
-textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:10px 13px;font:16px/1.35 inherit}
 </style>
 <div id="area"><main id="stage"><div id="wrap"><div id="sheet"></div></div></main>
 <div id="vacio" hidden><p id="vt"></p><button class="big g" id="vb"></button></div>
@@ -136,7 +134,7 @@ textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid v
 <button class="big b or" id="bd"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Diagnosticar conexión</button>
 <div class="box" id="diag" style="margin-top:12px" hidden></div>
 <p class="nota">Los datos se guardan al cambiar cada campo. El token se queda solo en este dispositivo. Los cambios se suben solos al Excel unos segundos después de guardar; si no hay conexión, se suben al recuperarla.</p>
-<p id="foot">Familias v0.2.9, creada por Pedro González.</p></div></section></div>
+<p id="foot">Familias v0.3.0, creada por Pedro González.</p></div></section></div>
 <div id="toast" role="status"></div>
 <div id="dock">
 <nav id="tabs" aria-label="Pestañas"><div id="lens"></div>
@@ -148,11 +146,10 @@ textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid v
 <dialog id="dlg"></dialog>
 
 <script>{
-const DEMO=false,EXCEL=[];
-const KEY=DEMO?'familias-boceto-1':'familias-datos-1',MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+const KEY='familias-datos-1',MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
 const $=i=>document.getElementById(i),E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-const num=t=>{const n=parseFloat(String(t).replace(/\s|€/g,'').replace(',','.'));return isFinite(n)?Math.round(n*100)/100:null};
+const nf=new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),eur=n=>nf.format(n)+' €';
+const num=t=>{t=String(t).replace(/\s|€/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');const n=parseFloat(t);return isFinite(n)?Math.round(n*100)/100:null};
 const stage=$('stage'),sheet=$('sheet'),wrap=$('wrap'),dlg=$('dlg');
 let S,hist=[],fut=[],z=1,fitted=true;
 /* base y sha: última copia igual a la de GitHub, para saber qué ha cambiado aquí y qué allí */
@@ -163,10 +160,10 @@ function clean(x){if(!Array.isArray(x))x=x?.suscripciones;if(!Array.isArray(x)||
  return x.map((s,i)=>{const o={id:T(s.id||'s'+i),name:T(s.name),bg:T(s.bg),fg:T(s.fg),pay:T(s.pay),off:T(s.off),c2:T(s.c2),c3:T(s.c3),d:doce(s.d,T),q:+s.q||0,m:+s.m||1};if(Array.isArray(s.w)&&s.w.length===3)o.w=s.w.map(Number);if(s.au)o.au=T(s.au);if(Number.isInteger(s.av)&&s.av>=0&&s.av<=30)o.av=s.av;
   o.p=s.p.map((p,k)=>({id:T(p.id||'p'+k),n:T(p.n),a:T(p.a),b:T(p.b),me:p.me?1:0,c:doce(p.c,cel)}));return o})}
 const txt=x=>'{"app":"Familias","suscripciones":[\n'+clean(x).map(s=>JSON.stringify(s)).join(',\n')+'\n]}\n';
-try{const v=JSON.parse(localStorage.getItem(KEY));S=clean(Array.isArray(v)?v:v?.s);if(S&&v.base){base=v.base;sha=v.sha}}catch{}
-if(!S)S=clean(EXCEL);
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(DEMO?S:{s:S,base,sha}))}catch{}};
-const save=()=>{store();if(!DEMO&&cfg){setSt('wait');later(1200)}};
+try{const v=JSON.parse(localStorage.getItem(KEY));S=clean(v?.s);if(S&&v.base){base=v.base;sha=v.sha}}catch{}
+S??=[];
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:S,base,sha}))}catch{}};
+const save=()=>{store();if(cfg){setSt('wait');later(1200)}};
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();fut=[];btns()},btns=()=>{$('undo').disabled=!hist.length;$('redo').disabled=!fut.length};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)};
 
@@ -194,8 +191,10 @@ function avisar(){const n=new Date(),dia=k=>new Date(n.getFullYear(),n.getMonth(
  if(!cambio)return;hist=[];fut=[];btns();store();paint();if(L.length)toast('Pago próximo, marcado en amarillo: '+[...new Set(L)].join(', '))}
 const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 /* «28 DIC» → «28 de Diciembre»; «23/04/2027» → «23 de Abril de 2027» */
+/* lo que se escribe en la fecha de una columna, en uno de los dos formatos que entiende la app; null si no vale */
+const fechaOk=t=>{let m,k;if(!t)return'';if((m=/^(\d{1,2})\s*(?:de\s+)?([a-z]{3,})\.?$/i.exec(t))&&(k=MES.indexOf(m[2].slice(0,3).toUpperCase()))>=0&&+m[1]>=1&&+m[1]<=31)return +m[1]+' '+MES[k];
+ if((m=/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})$/.exec(t))){const a=m[3].length===2?2000+ +m[3]:+m[3],d=new Date(a,m[2]-1,+m[1]);if(d.getMonth()===m[2]-1&&d.getDate()===+m[1])return m[1].padStart(2,'0')+'/'+m[2].padStart(2,'0')+'/'+a}return null};
 const larga=t=>{let m,k;if((m=/^(\d+)\s+([A-Z]{3})$/i.exec(t))&&(k=MES.indexOf(m[2].toUpperCase()))>=0)return +m[1]+' de '+MESL[k];if((m=/^(\d+)\/(\d+)\/(\d{4})$/.exec(t))&&MESL[m[2]-1])return +m[1]+' de '+MESL[m[2]-1]+' de '+m[3];return t||'sin fecha'};
-const corta=t=>{const d=when(t),n=new Date();return d-n<366*864e5?d.getDate()+' '+MES[d.getMonth()].toLowerCase():t};
 const next=s=>{let b=-1,bd;s.d.forEach((t,i)=>{const d=when(t);if(d&&(!bd||d<bd)){bd=d;b=i}});return b};
 
 function render(){
@@ -205,16 +204,16 @@ function render(){
 <thead><tr>${['NOMBRE',s.c2,s.c3].map((t,k)=>`<th>${E(t)}<span class="rz" data-r="${i},${k}"></span></th>`).join('')}${s.d.map((d,c)=>`<th class="${c===nx?'nx':''}"><button class="${d.length>7?'l':''}" data-h="${i},${c}" aria-label="Columna ${E(d)||'sin fecha'}">${E(d)}</button></th>`).join('')}</tr></thead>
 <tbody>${s.p.map((p,r)=>`<tr>${['n','a','b'].map((k,j)=>`<td><button class="t ${p[k].length*7>wid(s)[j]-5?'sm':''}" data-p="${i},${r}" title="${E(p[k])}">${E(p[k])}</button></td>`).join('')}${p.c.map((_,c)=>`<td><button class="c" data-c="${i},${r},${c}"><span></span></button></td>`).join('')}</tr>`).join('')}</tbody>
 <tfoot><tr><td colspan="3"><button data-a="${i}">+ Añadir persona</button></td>${s.d.map((_,c)=>`<td data-sum="${i},${c}"></td>`).join('')}</tr></tfoot></table></section>`}).join('');
- setW();paint();layout()}
+ setW();paint();alto=sheet.offsetHeight;layout()}
 function paint(){
- sheet.querySelectorAll('.c').forEach(b=>{const [i,r,c]=b.dataset.c.split(',').map(Number),v=S[i].p[r].c[c];b.classList.toggle('p',v==='p');b.firstChild.textContent=typeof v==='number'?eur(v):'';
+ sheet.querySelectorAll('.c').forEach(b=>{const [i,r,c]=b.dataset.c.split(',').map(Number),v=S[i].p[r].c[c];if(b.v===v)return;b.v=v;b.classList.toggle('p',v==='p');b.firstChild.textContent=typeof v==='number'?eur(v):'';
   b.setAttribute('aria-label',`${S[i].p[r].n}, ${S[i].d[c]}: ${v==='p'?'pendiente':typeof v==='number'?'pagado '+eur(v):'vacío'}`)});
- sheet.querySelectorAll('[data-sum]').forEach(t=>{const [i,c]=t.dataset.sum.split(',').map(Number),n=S[i].p.reduce((a,p)=>a+(typeof p.c[c]==='number'?p.c[c]:0),0);t.textContent=eur(n);t.classList.toggle('has',n!==0)});
- drawP();$('ojb').hidden=S.length<2;$('avb').hidden=!S.length;if(!avT)drawA(avDias());drawN();$('vacio').hidden=S.length>0}
+ sheet.querySelectorAll('[data-sum]').forEach(t=>{const [i,c]=t.dataset.sum.split(',').map(Number),n=S[i].p.reduce((a,p)=>a+(typeof p.c[c]==='number'?p.c[c]:0),0);if(t.v===n)return;t.v=n;t.textContent=eur(n);t.classList.toggle('has',n!==0)});
+ if(tab==='p')drawP();$('ojb').hidden=S.length<2;$('avb').hidden=!S.length;if(!avT)drawA(avDias());drawN();$('vacio').hidden=S.length>0}
 
 /* ajuste de antelación: se guarda al dejar de tocar, para no marcar de más por el camino */
 let avT=0,avV=7;const drawA=n=>{avV=n;$('avn').textContent=n===0?'Ese día':n===1?'1 día':n+' días';$('avm').disabled=n<=0;$('avp').disabled=n>=30};
-const avPon=k=>{drawA(Math.min(30,Math.max(0,avV+k)));clearTimeout(avT);avT=setTimeout(()=>{avT=0;if(avV===avDias())return;snap();S.forEach(s=>s.av=avV);save();toast('Antelación guardada: '+$('avn').textContent.toLowerCase());if(!cfg&&!DEMO)avisar()},1500)};
+const avPon=k=>{drawA(Math.min(30,Math.max(0,avV+k)));clearTimeout(avT);avT=setTimeout(()=>{avT=0;if(avV===avDias())return;snap();S.forEach(s=>s.av=avV);save();toast('Antelación guardada: '+$('avn').textContent.toLowerCase());if(!cfg)avisar()},1500)};
 $('avm').onclick=()=>avPon(-1);$('avp').onclick=()=>avPon(1);
 /* pestaña Pagos: por fecha del próximo cobro */
 function drawP(){const h=new Date();h.setHours(0,0,0,0);
@@ -225,14 +224,14 @@ function drawP(){const h=new Date();h.setHours(0,0,0,0);
 /* zoom: la hoja mide W px y se escala entera */
 const fit=()=>Math.min(1.35,stage.clientWidth/W);
 const off=()=>Math.max(0,(stage.clientWidth-W*z)/2);
-function size(){wrap.style.width=W*z+'px';wrap.style.height=sheet.offsetHeight*z+100+'px';sheet.style.transform=`scale(${z})`;$('zfit').textContent=Math.round(z*100)+' %'}
+let alto=0;function size(){wrap.style.width=W*z+'px';wrap.style.height=alto*z+100+'px';sheet.style.transform=`scale(${z})`;$('zfit').textContent=Math.round(z*100)+' %'}
 function zoom(n,mx=stage.clientWidth/2,my=stage.clientHeight/2,px,py){
  px??=(stage.scrollLeft+mx-off())/z;py??=(stage.scrollTop+my)/z;const f=fit();z=Math.min(2.5,Math.max(f,n));fitted=z<=f+.001;size();stage.scrollLeft=px*z+off()-mx;stage.scrollTop=py*z-my}
 function layout(){if(fitted)z=fit();else z=Math.max(z,fit());size()}
 const ro=new ResizeObserver(layout);ro.observe(stage);
 let pin=null,pinEnd=0;const mid=t=>{const r=stage.getBoundingClientRect();return[(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top]},dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 stage.addEventListener('touchstart',e=>{if(e.touches.length===2){e.preventDefault();const [x,y]=mid(e.touches);pin={d:dist(e.touches),z,px:(stage.scrollLeft+x-off())/z,py:(stage.scrollTop+y)/z}}},{passive:false});
-stage.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();const [x,y]=mid(e.touches);zoom(pin.z*dist(e.touches)/pin.d,x,y,pin.px,pin.py)}},{passive:false});
+stage.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();const [x,y]=mid(e.touches);const q=pin,n=q.z*dist(e.touches)/q.d;cancelAnimationFrame(q.f);q.f=requestAnimationFrame(()=>zoom(n,x,y,q.px,q.py))}},{passive:false});
 for(const n of['touchend','touchcancel'])stage.addEventListener(n,e=>{if(pin&&e.touches.length<2){pin=null;pinEnd=Date.now()}});
 for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 stage.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=stage.getBoundingClientRect();zoom(z*Math.exp(-e.deltaY*.004),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
@@ -274,19 +273,19 @@ stage.addEventListener('touchstart',e=>{const t=e.touches[0];tap=e.touches.lengt
 stage.addEventListener('touchend',e=>{const t=e.changedTouches[0],n=Date.now(),a=tap;tap=null;if(!a||n-a.t>300||Math.hypot(t.clientX-a.x,t.clientY-a.y)>10){prev=null;return}
  tapAt=n;const p=prev;prev={x:a.x,y:a.y,t:n};if(n-zoomAt<320){e.preventDefault();prev=null;return}
  if(!p||a.t-p.t>280||Math.hypot(a.x-p.x,a.y-p.y)>40||fitted)return;
- e.preventDefault();prev=null;clearTimeout(pend);zoom(0)},{passive:false});
+ e.preventDefault();prev=null;clearTimeout(pend);pend=0;zoom(0)},{passive:false});
 sheet.addEventListener('click',e=>{
- if(Date.now()-pinEnd<350)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;clearTimeout(pend);
+ if(Date.now()-pinEnd<350)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;clearTimeout(pend);pend=0;
  if(matchMedia('(pointer:coarse)').matches&&z<.5&&e.detail){const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;zoom(.85,stage.clientWidth/2,stage.clientHeight/2,(stage.scrollLeft+x)/z,(stage.scrollTop+y)/z);zoomAt=Date.now();prev=null;return}
- const tactil=Date.now()-tapAt<700,abrir=f=>{if(tactil&&!fitted)pend=setTimeout(f,290);else f()};
+ const tactil=Date.now()-tapAt<700,abrir=f=>{if(tactil&&!fitted)pend=setTimeout(()=>{pend=0;f()},290);else f()};
  if(d.c){const [i,r,c]=ids(d.c);abrir(()=>cellDlg(i,r,c))}
  else if(d.h)abrir(()=>colDlg(...ids(d.h)));else if(d.p)abrir(()=>perDlg(...ids(d.p)));else if(d.a)abrir(()=>perDlg(+d.a,-1));else if(d.s)abrir(()=>svcDlg(+d.s))});
 /* las tarjetas se desvanecen al pasar bajo los botones */
 const PG={s:stage,p:$('pagos'),a:$('aj')};let tab='s';
-const velo=()=>document.querySelector('header').style.setProperty('--velo',Math.min(1,Math.max(0,PG[tab].scrollTop/24)));
+const cab=document.querySelector('header');let veloV=-1;const velo=()=>{const v=Math.min(1,Math.max(0,PG[tab].scrollTop/24));if(v!==veloV)cab.style.setProperty('--velo',veloV=v)};
 for(const k in PG)PG[k].addEventListener('scroll',velo,{passive:true});
 /* la hoja sigue montada debajo para no perder ni el zoom ni la posición */
-function setTab(t){clearTimeout(pend);if(t===tab&&t!=='s')PG[t].scrollTo({top:0,behavior:suave()});tab=t;document.body.dataset.tab=t;for(const k of['p','a'])PG[k].hidden=k!==t;stage.inert=t!=='s';press($('tabs'),$('tabs').querySelector(`[data-tab=${t}]`));if(t==='p')drawP();velo();lens()}
+function setTab(t){clearTimeout(pend);pend=0;if(t===tab&&t!=='s')PG[t].scrollTo({top:0,behavior:suave()});tab=t;document.body.dataset.tab=t;for(const k of['p','a'])PG[k].hidden=k!==t;stage.inert=t!=='s';press($('tabs'),$('tabs').querySelector(`[data-tab=${t}]`));if(t==='p')drawP();velo();lens()}
 const lens=()=>{const b=$('tabs').querySelector(`[data-tab=${tab}]`);$('lens').style.width=b.offsetWidth+'px';$('lens').style.transform=`translateX(${b.offsetLeft}px)`};lens();addEventListener('resize',lens);
 const suave=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.tab)};
@@ -300,67 +299,68 @@ $('pagos').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;setTab(
 document.addEventListener('pointerdown',e=>{if(e.button)return;up();const x=e.target.closest('button');if(!x||x.disabled||e.target.closest('.rz'))return;b=x;t=Date.now();x.classList.add('dn')},true);
 for(const n of['pointerup','pointercancel'])document.addEventListener(n,up,true)}
 /* con una ventana abierta el fondo no se mueve, ni con el teclado fuera */
-{const vv=window.visualViewport;let y0=0;
-document.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchmove',e=>{if(!dlg.open||!e.cancelable||e.touches.length>1&&!dlg.contains(e.target))return;const y=e.touches[0].clientY,dy=y-y0;y0=y;
- const b=dlg.getBoundingClientRect(),t=e.touches[0],fuera=t.clientX<b.left||t.clientX>b.right||t.clientY<b.top||t.clientY>b.bottom,ta=e.target.closest?.('textarea'),k=ta&&ta.scrollHeight>ta.clientHeight?ta:dlg;
- if(!fuera&&k===ta)return;const max=dlg.scrollHeight-dlg.clientHeight;if(fuera||max<=1||dy>0&&dlg.scrollTop<=0||dy<0&&dlg.scrollTop>=max-1)e.preventDefault()},{passive:false});
+let vigila;{const vv=window.visualViewport;let y0=0;
+const ini=e=>{y0=e.touches[0].clientY},mov=e=>{if(!e.cancelable||e.touches.length>1&&!dlg.contains(e.target))return;const y=e.touches[0].clientY,dy=y-y0;y0=y;
+ const b=dlg.getBoundingClientRect(),t=e.touches[0],fuera=t.clientX<b.left||t.clientX>b.right||t.clientY<b.top||t.clientY>b.bottom,max=dlg.scrollHeight-dlg.clientHeight;if(fuera||max<=1||dy>0&&dlg.scrollTop<=0||dy<0&&dlg.scrollTop>=max-1)e.preventDefault()};
+/* solo se vigila el dedo mientras hay una ventana: fuera de ella, el desplazamiento va libre */
+vigila=v=>{const f=v?'addEventListener':'removeEventListener';document[f]('touchstart',ini,{passive:true});document[f]('touchmove',mov,{passive:false})};
 const place=()=>{if(!vv)return;const tec=dlg.open&&vv.scale<1.05&&document.documentElement.clientHeight-vv.height>120;
  if(!tec){if(dlg.style.top){dlg.style.cssText='';scrollTo(0,0)}return}
  dlg.style.maxHeight=vv.height-16+'px';dlg.style.bottom='auto';dlg.style.marginTop='0';dlg.style.top=vv.offsetTop+Math.max(8,(vv.height-dlg.offsetHeight)/2)+'px';
- const f=document.activeElement;if(dlg.contains(f)&&/INPUT|TEXTAREA/.test(f.tagName)){const a=f.getBoundingClientRect(),b=dlg.getBoundingClientRect();if(a.bottom>b.bottom-12)dlg.scrollTop+=a.bottom-b.bottom+24;else if(a.top<b.top+50)dlg.scrollTop-=b.top+50-a.top}};
-if(vv)for(const n of['resize','scroll'])vv.addEventListener(n,place);dlg.addEventListener('close',()=>{dlg.style.cssText='';scrollTo(0,0)});dlg.addEventListener('focusin',()=>setTimeout(place,60))}
+ const f=document.activeElement;if(dlg.contains(f)&&f.tagName==='INPUT'){const a=f.getBoundingClientRect(),b=dlg.getBoundingClientRect();if(a.bottom>b.bottom-12)dlg.scrollTop+=a.bottom-b.bottom+24;else if(a.top<b.top+50)dlg.scrollTop-=b.top+50-a.top}};
+if(vv)for(const n of['resize','scroll'])vv.addEventListener(n,place);dlg.addEventListener('close',()=>{vigila(false);dlg.style.cssText='';scrollTo(0,0)});dlg.addEventListener('focusin',()=>setTimeout(place,60))}
 /* ventanas */
-const open=(h,on)=>{dlg.onclose=null;let done=false;const bye=()=>{done=true;setTimeout(()=>dlg.close(),130)};dlg.innerHTML='<div id="shut"><button aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m7.5 7.5 9 9M16.5 7.5l-9 9"/></svg></button></div>'+h;$('shut').firstChild.onclick=()=>{if(!done)bye()};dlg.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!done&&on(b.dataset.x)!==false)bye()});dlg.classList.remove('in');if(!dlg.open)dlg.showModal();void dlg.offsetWidth;dlg.classList.add('in');dlg.scrollTop=0};
+const open=(h,on)=>{dlg.onclose=null;let done=false;const bye=()=>{done=true;setTimeout(()=>dlg.close(),130)};dlg.innerHTML='<div id="shut"><button aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m7.5 7.5 9 9M16.5 7.5l-9 9"/></svg></button></div>'+h;$('shut').firstChild.onclick=()=>{if(!done)bye()};dlg.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!done&&on(b.dataset.x)!==false)bye()});const h2=dlg.querySelector('h2');h2.tabIndex=-1;h2.autofocus=true;dlg.classList.remove('in');if(!dlg.open){dlg.showModal();vigila(true)}else h2.focus();void dlg.offsetWidth;dlg.classList.add('in');dlg.scrollTop=0};
 dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
 const F=(id,l,v,x='')=>`<label>${l}<input id="${id}" value="${E(v)}" autocomplete="off" ${x}></label>`,V=i=>$(i).value.trim();
 const bad=(i,m)=>{const e=$(i);e.setCustomValidity(m);e.reportValidity();e.oninput=()=>e.setCustomValidity('');return false};
 function cellDlg(i,r,c){const s=S[i],p=s.p[r],v=p.c[c];let per=false;
- open(`<h2 tabindex="-1" autofocus style="outline:0">${E(p.n)}</h2><p>${E(s.name)}, ${E(larga(s.d[c]))}</p>
+ open(`<h2>${E(p.n)}</h2><p>${E(s.name)}, ${E(larga(s.d[c]))}</p>
 ${s.m>1?`<div class="seg st" id="ps"><button aria-pressed="true">Solo este mes</button><button aria-pressed="false">Todo el periodo</button></div>`:''}
 ${F('f-am','Importe por persona (€)',String(typeof v==='number'?v:s.q).replace('.',','))}
 <button class="big k" data-x="k">Pagado</button><button class="big y" data-x="p">Pendiente</button><button class="big" data-x="x">Vaciar</button>`,
  x=>{const a=num(V('f-am'));if(x==='k'&&a===null)return bad('f-am','Escribe un importe válido');snap();mark(i,r,c,x,per,a)});
  if($('ps'))$('ps').onclick=e=>{const b=e.target.closest('button');if(b){press($('ps'),b);per=b===$('ps').lastElementChild}}}
 function selDlg({i,r0,r1,c0,c1}){const s=S[i],np=r1-r0+1,nc=c1-c0+1,n=np*nc,f=c=>larga(s.d[c]),tot=()=>{const a=num($('f-am').value);$('f-to').textContent=a===null?'':`${n} casillas × ${eur(a)} = ${eur(a*n)}`};
- open(`<h2 tabindex="-1" autofocus style="outline:0">${n} casillas</h2><p>${E(s.name)}, ${np===1?E(s.p[r0].n):np+' personas'}, ${E(f(c0))}${nc>1?' a '+E(f(c1)):''}</p>
+ open(`<h2>${n} casillas</h2><p>${E(s.name)}, ${np===1?E(s.p[r0].n):np+' personas'}, ${E(f(c0))}${nc>1?' a '+E(f(c1)):''}</p>
 ${F('f-am','Importe por persona (€)',String(s.q).replace('.',','))}<p id="f-to"></p>
 <button class="big k" data-x="k">Pagado: rellenar con el importe</button><button class="big y" data-x="p">Pendiente</button><button class="big" data-x="x">Vaciar</button>`,
  x=>{const a=num(V('f-am'));if(x==='k'&&a===null)return bad('f-am','Escribe un importe válido');snap();for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)s.p[r].c[c]=x==='k'?a:x==='p'?'p':null;save();paint();toast(`${n} casillas: ${x==='k'?'pagado '+eur(a*n):x==='p'?'pendientes':'vacías'}`)});
  dlg.onclose=selOff;$('f-am').addEventListener('input',tot);tot()}
 function colDlg(i,c){const s=S[i];
- open(`<h2 tabindex="-1" autofocus style="outline:0">${E(s.name)}, ${E(larga(s.d[c]))}</h2><p>Se aplica a toda la columna${s.m>1?` y las siguientes, hasta ${s.m} meses`:''}.</p>
+ open(`<h2>${E(s.name)}, ${E(larga(s.d[c]))}</h2><p>Se aplica a toda la columna${s.m>1?` y las siguientes, hasta ${s.m} meses`:''}.</p>
 <button class="big y" data-x="p">Todos como pendientes</button><button class="big k" data-x="k">Todos han pagado</button>${s.m>1?`<button class="big" data-x="x">Vaciar los ${s.m} meses</button>`:''}
 <p style="margin:18px 0 0">Cuando te cobren la mensualidad, borra solo esta columna:</p><button class="big b" data-x="c">Ya me han cobrado</button><div style="height:18px"></div>
 ${F('f-d','Fecha de esta columna (4 ENE o 10/04/2026)',s.d[c])}<button class="big g" data-x="d">Guardar fecha</button>`,
  x=>{if(x==='c'){const fal=s.p.filter(p=>p.c[c]==='p').map(p=>p.n),ya=()=>{snap();s.p.forEach(p=>p.c[c]=null);save();paint();toast('Mensualidad cobrada: columna '+s.d[c].toLowerCase()+' borrada')};
    if(!fal.length)return ya();ask(`¿Borrar la columna ${s.d[c].toLowerCase()}?`,`${fal.length===1?'Aún falta':'Aún faltan'} por pagar: ${fal.join(', ')}. Se perderá ese aviso.`,ya,'Borrar columna');return false}
-  snap();if(x==='d'){s.d[c]=V('f-d').toUpperCase();save();render();return}
+  if(x==='d'){const f=fechaOk(V('f-d'));if(f===null)return bad('f-d','Escribe la fecha como 4 ENE o 10/04/2026');snap();s.d[c]=f;save();render();return}
+  snap();
   for(const j of periodo(s,c))s.p.forEach(p=>{const v=p.c[j];if(x==='x')p.c[j]=null;else if(x==='k'){if(typeof v!=='number')p.c[j]=s.q}else if(v===null)p.c[j]=p.me?s.q:'p'});save();paint();toast('Columna actualizada')})}
 function perDlg(i,r){const s=S[i],p=s.p[r]||{id:uid('p'),n:'',a:'',b:'',c:Array(12).fill(null)};
- open(`<h2 tabindex="-1" autofocus style="outline:0">${r<0?'Añadir persona':'Editar persona'}</h2><p>${E(s.name)}</p>${F('f-n','Nombre',p.n)}${F('f-a',E(s.c2),p.a)}${F('f-b',E(s.c3),p.b)}
+ open(`<h2>${r<0?'Añadir persona':'Editar persona'}</h2><p>${E(s.name)}</p>${F('f-n','Nombre',p.n)}${F('f-a',E(s.c2),p.a)}${F('f-b',E(s.c3),p.b)}
 <label class="ck"><input type="checkbox" id="f-me" ${p.me?'checked':''}>Soy yo: al pedir el pago, contar como pagado</label>
 <button class="big g" data-x="s">Guardar</button>${r<0?'':'<button class="big del" data-x="d">Eliminar persona</button>'}`,
  x=>{if(x==='s'&&!V('f-n'))return bad('f-n','Falta el nombre');
   if(x==='d'){ask(`¿Eliminar a ${p.n} de ${s.name}?`,'Se borrarán también sus pagos en esta suscripción.',()=>{snap();s.p.splice(r,1);save();render();toast('Persona eliminada. Puedes deshacerlo.')});return false}
-  snap();{Object.assign(p,{n:V('f-n'),a:V('f-a'),b:V('f-b'),me:$('f-me').checked?1:0});if(r<0)s.p.push(p)}save();render()})}
-/* ventana nativa del dispositivo; donde está bloqueada (dentro de Claude) responde al instante sin mostrarse, y se usa una propia */
+  snap();Object.assign(p,{n:V('f-n'),a:V('f-a'),b:V('f-b'),me:$('f-me').checked?1:0});if(r<0)s.p.push(p);save();render()})}
+/* ventana nativa del dispositivo; si el navegador la bloquea, responde al instante sin mostrarse, y se usa una propia */
 function ask(t,d,yes,lab='Eliminar'){const a=performance.now(),ok=confirm(t+'\n'+d);if(ok){yes();dlg.close();return}
- if(performance.now()-a<40)open(`<h2 tabindex="-1" autofocus style="outline:0">${E(t)}</h2><p>${E(d)}</p><button class="big del" data-x="d">${lab}</button><button class="big" data-x="c">Cancelar</button>`,x=>{if(x==='d')yes()})}
+ if(performance.now()-a<40)open(`<h2>${E(t)}</h2><p>${E(d)}</p><button class="big del" data-x="d">${lab}</button><button class="big" data-x="c">Cancelar</button>`,x=>{if(x==='d')yes()})}
 function svcDlg(i){const nw=i<0,s=nw?{id:uid('s'),name:'',bg:'#0b6e6e',fg:'#ffffff',pay:'',off:'',c2:'Email',c3:'Teléfono',d:MES.map(m=>'1 '+m),q:0,m:1,p:[]}:S[i];
- const mo=s.d.every((t,k)=>t.endsWith(' '+MES[k]));
- open(`<h2 tabindex="-1" autofocus style="outline:0">${nw?'Nueva suscripción':'Editar suscripción'}</h2><p>${nw?'Después podrás añadir a las personas.':E(s.name)}</p>${F('f-nm','Nombre',s.name)}
+ const mo=anual(s),dia=parseInt(s.d[0]);
+ open(`<h2>${nw?'Nueva suscripción':'Editar suscripción'}</h2><p>${nw?'Después podrás añadir a las personas.':E(s.name)}</p>${F('f-nm','Nombre',s.name)}
 <div class="two">${F('f-bg','Color de fondo',s.bg,'type="color"')}${F('f-fg','Color del texto',s.fg,'type="color"')}${F('f-py','Pago por persona',s.pay,'placeholder="20,00€ cada 4 meses"')}${F('f-of','Pago oficial',s.off,'placeholder="29,99€ al mes"')}${F('f-q','Importe por persona (€)',String(s.q).replace('.',','),'inputmode="decimal"')}${F('f-m','Meses por persona',s.m,'inputmode="numeric"')}${F('f-2','Segunda columna',s.c2)}${F('f-3','Tercera columna',s.c3)}</div>
-${mo?F('f-dy','Día de cobro',parseInt(s.d[0]),'inputmode="numeric"'):''}
+${mo?F('f-dy','Día de cobro',dia,'inputmode="numeric"'):''}
 <button class="big g" data-x="s">Guardar</button>${nw?'':`<button class="big del" data-x="d">Eliminar suscripción</button>`}`,
  x=>{if(x==='s'&&!V('f-nm'))return bad('f-nm','Falta el nombre');
   if(x==='d'){ask(`¿Eliminar ${s.name}?`,'Se borrará con todas sus personas y pagos.',()=>{snap();S.splice(i,1);save();render();toast('Suscripción eliminada. Puedes deshacerlo.')});return false}
   const q=num(V('f-q'));if(q===null)return bad('f-q','Escribe un importe válido');snap();
-  {Object.assign(s,{name:V('f-nm'),bg:V('f-bg'),fg:V('f-fg'),pay:V('f-py'),off:V('f-of'),q,m:Math.min(12,Math.max(1,parseInt(V('f-m'))||1)),c2:V('f-2'),c3:V('f-3')});if(nw&&S[0]?.w)s.w=[...S[0].w];if(nw)s.av=avDias();
-   if(mo){const y=Math.min(31,Math.max(1,parseInt(V('f-dy'))||1));s.d=MES.map(m=>y+' '+m)}if(nw)S.push(s)}
+  Object.assign(s,{name:V('f-nm'),bg:V('f-bg'),fg:V('f-fg'),pay:V('f-py'),off:V('f-of'),q,m:Math.min(12,Math.max(1,parseInt(V('f-m'))||1)),c2:V('f-2'),c3:V('f-3')});if(nw&&S[0]?.w)s.w=[...S[0].w];if(nw)s.av=avDias();
+   if(mo){const y=Math.min(31,Math.max(1,parseInt(V('f-dy'))||1));if(nw||y!==dia)s.d=MES.map(m=>y+' '+m)}if(nw)S.push(s);
   save();render();if(nw){setTab('s');stage.scrollTop=1e6}});}
 function ordDlg(){let saved=false,ok=false;
- open('<h2 tabindex="-1" autofocus style="outline:0">Ordenar suscripciones</h2><p>Arrastra por las rayas o usa las flechas.</p><ul id="ord"></ul><button class="big k" data-x="s">Listo</button>',()=>{ok=true});
+ open('<h2>Ordenar suscripciones</h2><p>Arrastra por las rayas o usa las flechas.</p><ul id="ord"></ul><button class="big k" data-x="s">Listo</button>',()=>{ok=true});
  dlg.onclose=()=>{if(saved&&!ok){S=JSON.parse(hist.pop());btns();save();render()}};
  const ul=$('ord'),ic=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;let drag=null;
  const draw=()=>ul.innerHTML=S.map((s,i)=>`<li class="${s.id===drag?'on':''}"><button class="gr" tabindex="-1" data-g="${i}" aria-label="Arrastrar ${E(s.name)}">${ic('M5 8h14M5 12h14M5 16h14')}</button><i style="background:${E(s.bg)}"></i><b>${E(s.name)}</b><button data-m="${i},-1" aria-label="Subir ${E(s.name)}" ${i?'':'disabled'}>${ic('m6 15 6-6 6 6')}</button><button data-m="${i},1" aria-label="Bajar ${E(s.name)}" ${i<S.length-1?'':'disabled'}>${ic('m6 9 6 6 6-6')}</button></li>`).join('');
@@ -379,10 +379,11 @@ drawM();
    Mismo formato que el Excel original. La columna R, oculta, lleva lo que la app necesita (identificadores, importe, periodo). */
 const X=t=>T(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),COL='ABCDEFGHIJKLMNOPQR';
 const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
-function zip(files){const en=new TextEncoder(),out=[],cd=[];let off=0;const H=(n,f)=>{const v=new DataView(new ArrayBuffer(n));f.forEach(([o,s,x])=>s===2?v.setUint16(o,x,true):v.setUint32(o,x,true));return new Uint8Array(v.buffer)};
- for(const [name,t] of files){const n=en.encode(name),d=en.encode(t);let c=~0;for(const b of d)c=CRC[(c^b)&255]^c>>>8;c=~c>>>0;
-  const h=[[0,4,0x04034b50],[4,2,20],[6,2,0x800],[12,2,0x21],[14,4,c],[18,4,d.length],[22,4,d.length],[26,2,n.length]];out.push(H(30,h),n,d);
-  cd.push(H(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[8,2,0x800],[14,2,0x21],[16,4,c],[20,4,d.length],[24,4,d.length],[28,2,n.length],[42,4,off]]),n);off+=30+n.length+d.length}
+const comprime=async d=>{try{return new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())}catch{return null}};
+async function zip(files){const en=new TextEncoder(),out=[],cd=[];let off=0;const H=(n,f)=>{const v=new DataView(new ArrayBuffer(n));f.forEach(([o,s,x])=>s===2?v.setUint16(o,x,true):v.setUint32(o,x,true));return new Uint8Array(v.buffer)};
+ for(const [name,t] of files){const n=en.encode(name),d=en.encode(t);let c=~0;for(const b of d)c=CRC[(c^b)&255]^c>>>8;c=~c>>>0;const q=await comprime(d),b=q||d,me=q?8:0;
+  out.push(H(30,[[0,4,0x04034b50],[4,2,20],[6,2,0x800],[8,2,me],[12,2,0x21],[14,4,c],[18,4,b.length],[22,4,d.length],[26,2,n.length]]),n,b);
+  cd.push(H(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[8,2,0x800],[10,2,me],[14,2,0x21],[16,4,c],[20,4,b.length],[24,4,d.length],[28,2,n.length],[42,4,off]]),n);off+=30+n.length+b.length}
  const cs=cd.reduce((a,x)=>a+x.length,0),all=[...out,...cd,H(22,[[0,4,0x06054b50],[8,2,files.length],[10,2,files.length],[12,4,cs],[16,4,off]])],r=new Uint8Array(off+cs+22);let p=0;for(const x of all){r.set(x,p);p+=x.length}return r}
 async function unzip(u){const v=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
  const m={};let p=v.getUint32(e+16,true);for(let n=v.getUint16(e+10,true);n--;){const me=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),lo=v.getUint32(p+42,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)),s=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);
@@ -430,40 +431,44 @@ async function fromXlsx(u){
 
 /* ---------- GitHub: los datos van a Familias.xlsx de un repositorio privado ---------- */
 const nom=c=>c.f||'Familias.xlsx',VIEJO='datos.json',CK='familias-github',ST={no:'Sin conectar',ok:'Sincronizado',sync:'Sincronizando',wait:'Cambios por enviar',off:'Sin conexión: se enviará al volver',err:'Error de sincronización'};
-let cfg=null,st='no',msg='',lastOk=0,timer=0,running=false,again=false,down=false,pushed=0;const oldSha=new Set();
+let cfg=null,st='no',msg='',lastOk=0,timer=0,running=false,again=false,down=false,pushed=0,etag=null;const oldSha=new Set();
 /* G: lo escrito en Ajustes; cfg: lo mismo cuando ya está enlazado y funcionando */
-let G={};if(!DEMO)try{G=JSON.parse(localStorage.getItem(CK))||{}}catch{}
+let G={};try{G=JSON.parse(localStorage.getItem(CK))||{}}catch{}
 if(G.o&&G.r&&G.t&&!('b' in G))G.k=[G.o,G.r,'',''].join('/').toLowerCase(),G.b='',G.f='';
 if(!G.o)G.o=(/^([\w-]+)\.github\.io$/.exec(location.hostname)||[])[1]||'';G.r??='Familias-datos';G.b??='';G.f??='';G.t??='';
 const saveG=()=>{try{localStorage.setItem(CK,JSON.stringify(G))}catch{}};if(G.t&&G.k===[G.o,G.r,G.b,G.f].join('/').toLowerCase())cfg={...G};
-function drawN(){drawG();const b=$('nube');const t='GitHub: '+(DEMO?'en el boceto no se sincroniza':ST[st]);b.dataset.st=st;b.title=t;b.setAttribute('aria-label',t);
+let nubeSt='';function drawN(){drawG();const k=st+!!cfg;if(k===nubeSt)return;nubeSt=k;const b=$('nube'),t='GitHub: '+ST[st];b.dataset.st=st;b.title=t;b.setAttribute('aria-label',t);
  b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M7 19a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.100A4 4 0 0 1 17.500 19Z"/>${{ok:'<path d="m9 14.500 2.200 2.200 4-4.200"/>',err:'<path d="M12 11.500v3M12 16.800v.1"/>',no:'<path d="M4 4l16 17"/>',off:'<path d="M4 4l16 17"/>',wait:'<path d="M12 17v-4.500m-2 2 2-2 2 2"/>',sync:'<path d="M12 17v-4.500m-2 2 2-2 2 2"/>'}[st]}</svg>`;
- $('vt').textContent=cfg||DEMO?'Todavía no hay ninguna suscripción.':'Conecta con GitHub para ver tus suscripciones en este dispositivo.';$('vb').textContent=cfg||DEMO?'Añadir suscripción':'Conectar con GitHub'}
-$('vb').onclick=()=>cfg||DEMO?svcDlg(-1):setTab('a');
+ $('vt').textContent=cfg?'Todavía no hay ninguna suscripción.':'Conecta con GitHub para ver tus suscripciones en este dispositivo.';$('vb').textContent=cfg?'Añadir suscripción':'Conectar con GitHub'}
+$('vb').onclick=()=>cfg?svcDlg(-1):setTab('a');
 const setSt=(x,m='')=>{st=x;msg=m;drawN();if(aviso&&x!=='sync'&&x!=='wait'){aviso=false;toast(x==='ok'?'Sincronizado':x==='off'?'Sin conexión: se enviará al volver':'No se ha podido sincronizar');if(x==='err')setTab('a')}};
 const later=ms=>{clearTimeout(timer);timer=setTimeout(sync,ms)};
-const busy=()=>dlg.open||!!sel||down||!!rz||!!pin;
-for(const [n,v] of[['pointerdown',true],['pointerup',false],['pointercancel',false]])document.addEventListener(n,()=>down=v,true);
+/* con una ventana abierta no se sincroniza: se espera a que se cierre, sin ir preguntando */
+let cola=false;const espera=()=>{if(dlg.open)cola=true;else later(1500)};dlg.addEventListener('close',()=>{if(cola){cola=false;later(250)}});
+const busy=()=>dlg.open||!!pend||!!sel||down||!!rz||!!pin;
+for(const [n,v] of[['pointerdown',true],['pointerup',false],['pointercancel',false]])document.addEventListener(n,e=>{if(!v||!e.button)down=v},true);
+addEventListener('blur',()=>{down=false;if(sel&&!sel.t){sel=null;selOff()}});
 
 const b64=u=>{let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
 const un64=t=>Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0));
 const fail=m=>Object.assign(new Error(m),{own:true});
-async function api(c,path,opt={}){let r;
- try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(c.o)}/${encodeURIComponent(c.r)}${path}`,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+c.t}})}catch{throw Object.assign(new Error('Sin conexión'),{off:true})}
+async function api(c,path,{tag,...opt}={}){let r;const ab=new AbortController(),to=setTimeout(()=>ab.abort(),25000);
+ try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(c.o)}/${encodeURIComponent(c.r)}${path}`,{cache:'no-store',signal:ab.signal,...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+c.t,...(tag?{'If-None-Match':tag}:{})}});if(r.status!==304){const b=await r.arrayBuffer();r=new Response(r.status===204?null:b,{status:r.status,headers:r.headers})}}catch{throw Object.assign(new Error('Sin conexión'),{off:true})}finally{clearTimeout(to)}
  if(r.status===401)throw fail('El token no es válido o ha caducado. Crea otro y pégalo en Ajustes.');
  if(r.status===403||r.status===429)throw fail(r.headers.get('x-ratelimit-remaining')==='0'||r.status===429?'GitHub ha limitado las peticiones un rato. Se reintentará solo.':'El token no tiene permiso. Necesita «Contents: Read and write» en ese repositorio.');
  if(r.status>=500)throw fail('GitHub no responde ahora. Se reintentará solo.');return r}
 const ruta=(c,f)=>'/contents/'+f.split('/').map(encodeURIComponent).join('/'),rama=c=>c.b?{branch:c.b}:{};
-async function readF(c,file,dec){const r=await api(c,ruta(c,file)+(c.b?'?ref='+encodeURIComponent(c.b):''));if(r.status===404)return null;if(!r.ok)throw fail('GitHub ha respondido con el error '+r.status+'.');
- const j=await r.json();let d=null;try{d=await dec(un64(j.content))}catch{}if(!d)throw fail(typeof DecompressionStream==='undefined'?'Este dispositivo necesita una versión más reciente de iOS o del navegador para leer el Excel.':'El archivo '+file+' de GitHub no se puede leer. No se ha tocado nada.');return{sha:j.sha,d}}
+/* ya: {sha,tag} de lo último visto; si GitHub no tiene nada nuevo, no se descarga ni se lee el Excel */
+async function readF(c,file,dec,ya){const r=await api(c,ruta(c,file)+(c.b?'?ref='+encodeURIComponent(c.b):''),{tag:ya?.tag});if(r.status===304)return{sha:ya.sha,tag:ya.tag};if(r.status===404)return null;if(!r.ok)throw fail('GitHub ha respondido con el error '+r.status+'.');
+ const j=await r.json(),tag=r.headers.get('etag');if(ya&&ya.sha===j.sha)return{sha:j.sha,tag};let d=null;try{d=await dec(un64(j.content))}catch{}if(!d)throw fail(typeof DecompressionStream==='undefined'?'Este dispositivo necesita una versión más reciente de iOS o del navegador para leer el Excel.':'El archivo '+file+' de GitHub no se puede leer. No se ha tocado nada.');return{sha:j.sha,d,tag}}
 /* si solo está el datos.json de antes, se pasa a Excel, se comprueba y entonces se borra */
-async function getF(c){let f=await readF(c,nom(c),fromXlsx);if(f)return f;
+async function getF(c,ya){let f=await readF(c,nom(c),fromXlsx,ya);if(f)return f;
  const v=await readF(c,VIEJO,u=>clean(JSON.parse(new TextDecoder().decode(u))));if(!v)return null;
  const r=await putF(c,txt(v.d),null);if(!r.ok&&r.status!==409&&r.status!==422)throw fail('No se ha podido crear Familias.xlsx (error '+r.status+').');
  for(let n=0;n<4&&!f;n++){if(n)await new Promise(q=>setTimeout(q,700));f=await readF(c,nom(c),fromXlsx)}if(!f)throw fail('Familias.xlsx aún no aparece en GitHub. Se reintentará solo.');
  if(r.ok&&txt(f.d)===txt(v.d))try{await api(c,ruta(c,VIEJO),{method:'DELETE',body:JSON.stringify({...rama(c),message:'Los datos pasan a Familias.xlsx',sha:v.sha})})}catch{}
  return f}
-const putF=(c,t,h)=>api(c,ruta(c,nom(c)),{method:'PUT',body:JSON.stringify({...rama(c),message:'Actualizar datos',content:b64(toXlsx(clean(JSON.parse(t)))),...(h?{sha:h}:{})})});
+const putF=async(c,t,h)=>api(c,ruta(c,nom(c)),{method:'PUT',body:JSON.stringify({...rama(c),message:'Actualizar datos',content:b64(await toXlsx(clean(JSON.parse(t)))),...(h?{sha:h}:{})})});
 
 /* mezcla a tres bandas: lo cambiado aquí se conserva y lo demás viene de GitHub */
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),pick=(b,l,r)=>eq(l,b)?r:l;
@@ -476,36 +481,38 @@ const merge=(B,L,R)=>clean(mList(B,L,R,(b,l,r)=>({...mObj(b,l,r,['p','d']),d:m12
 const adopt=M=>{if(txt(M)===txt(S))return;const first=!S.length;S=M;hist=[];fut=[];btns();render();if(!first)toast('Actualizado con los cambios de otro dispositivo')};
 
 async function sync(){
- if(!cfg)return;if(running){again=true;return}if(busy()){later(1500);return}
- running=true;again=false;clearTimeout(timer);const c=cfg;setSt('sync');
+ if(!cfg)return;if(running){again=true;return}if(busy()){espera();return}
+ running=true;again=false;clearTimeout(timer);const c=cfg;if(st!=='ok'||aviso||txt(S)!==base)setSt('sync');
  try{let ok=false;
   for(let n=0;n<5&&!ok;n++){
-   const f=await getF(c);if(cfg!==c)return;
+   const f=await getF(c,sha&&base?{sha,tag:etag}:null);if(cfg!==c)return;
    if(!f)throw fail('No encuentro '+nom(c)+' en '+c.o+'/'+c.r+'. Tus datos siguen en este dispositivo.');
-   if(busy()){setSt('wait');later(1500);return}
+   if(busy()){setSt(txt(S)===base?'ok':'wait');espera();return}
    /* recién enviado, GitHub puede devolver unos segundos la versión anterior */
    const vieja=f.sha!==sha&&oldSha.has(f.sha)&&Date.now()-pushed<20000;
+   if(!vieja)etag=f.tag;
    if(f.sha!==sha&&!vieja){adopt(base?merge(clean(JSON.parse(base)),clean(S),f.d):f.d);base=txt(f.d);sha=f.sha;store()}
    avisar();const t=txt(S);if(t===base){ok=true;break}
    const r=await putF(c,t,sha);if(cfg!==c)return;
    if(r.status===409||r.status===422){await new Promise(q=>setTimeout(q,600*(n+1)));continue}
    if(!r.ok)throw fail(r.status===404?'El token no puede escribir en ese repositorio.':'No se ha podido guardar (error '+r.status+').');
-   const j=await r.json();oldSha.add(sha);pushed=Date.now();sha=j.content.sha;oldSha.delete(sha);base=t;store();ok=txt(S)===base}
+   const j=await r.json();etag=null;oldSha.add(sha);pushed=Date.now();sha=j.content.sha;oldSha.delete(sha);base=t;store();ok=txt(S)===base}
   if(ok){lastOk=Date.now();setSt('ok')}else{setSt('wait');later(4000)}
  }catch(e){if(e.off)setSt('off');else setSt('err',e.own?e.message:'Error inesperado: '+e.message)}
  finally{running=false;if(again)later(300)}}
 function start(){if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
- const rev=()=>cfg?sync():!busy()&&avisar();rev();if(!cfg&&lleno(G))connect();setInterval(()=>{if(document.visibilityState==='visible')rev()},60000);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')drawP();if(document.visibilityState==='visible'||base&&txt(S)!==base)rev()});addEventListener('online',()=>cfg?sync():lleno(G)&&connect())}
+ const rev=()=>cfg?sync():!busy()&&avisar();let reloj=0,dia=new Date().toDateString();
+ const pulso=()=>{const d=new Date().toDateString();if(d!==dia&&!busy()){dia=d;render()}rev()};
+ const vista=()=>{clearInterval(reloj);if(document.visibilityState==='visible'){reloj=setInterval(pulso,60000);pulso()}else if(cfg&&txt(S)!==base)sync()};
+ document.addEventListener('visibilitychange',vista);addEventListener('online',()=>cfg?sync():lleno(G)&&connect());vista();if(!cfg&&lleno(G))connect()}
 
-const H=t=>`<h2 tabindex="-1" autofocus style="outline:0">${t}</h2>`;
 /* ---------- sección GitHub de Ajustes, igual que en Gastos ---------- */
 const hora=d=>d.toLocaleDateString('es-ES')+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),fijo=c=>[c.o,c.r,c.b,c.f].join('/').toLowerCase(),lleno=c=>!!(c.o&&c.r&&c.t);
 function drawG(){const t=msg||(st==='ok'&&lastOk?'Sincronizado · '+hora(new Date(lastOk)):st==='no'?'Sin configurar · los datos solo están en este dispositivo':ST[st]);
- $('ghs').innerHTML=`<i class="${({ok:'ok',err:'ko',sync:'sy',wait:'bu',off:'bu'})[st]||''}"></i><span>${E(t)}</span>`}
+ const h=`<i class="${({ok:'ok',err:'ko',sync:'sy',wait:'bu',off:'bu'})[st]||''}"></i><span>${E(t)}</span>`;if($('ghs').innerHTML!==h)$('ghs').innerHTML=h}
 const CAMPOS={gu:'o',gr:'r',gb:'b',gf:'f',gt:'t'};
 for(const i in CAMPOS){$(i).value=G[CAMPOS[i]]||'';$(i).addEventListener('change',()=>{for(const j in CAMPOS)G[CAMPOS[j]]=$(j).value.trim();saveG();enlazar()});
- $(i).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});$(i).addEventListener('blur',()=>setTimeout(()=>{if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))scrollTo(0,0)},80))}
+ $(i).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});$(i).addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement.tagName!=='INPUT')scrollTo(0,0)},80))}
 /* al rellenar los campos: si es el repositorio de siempre, sincroniza; si es nuevo, se comprueba antes */
 function enlazar(){cfg=null;$('diag').hidden=true;if(!lleno(G)){setSt('no');return}if(G.k===fijo(G)){cfg={...G};sync();return}connect()}
 let nc=0;async function connect(){const n=++nc,c={...G};setSt('sync');
@@ -513,15 +520,15 @@ let nc=0;async function connect(){const n=++nc,c={...G};setSt('sync');
   if((await r.json()).private===false)throw fail('Ese repositorio es público y cualquiera vería los datos. Usa uno privado.');
   const f=await getF(c);if(n!==nc)return;
   if(!f){setSt('err',nom(c)+' aún no existe en el repositorio. Toca la nube para crearlo.');return firstDlg(c)}
-  if(S.length&&txt(S)!==txt(f.d)){setSt('err','Elige con qué datos quedarte: toca la nube.');return open(H('Ya hay datos en GitHub')+'<p>Este dispositivo tiene otros distintos. ¿Con cuáles te quedas?</p><button class="big g" data-x="g">Usar los de GitHub</button><button class="big" data-x="l">Sustituirlos por los de aquí</button>',x=>{link(c,x==='g'?null:f)})}
+  if(S.length&&txt(S)!==txt(f.d)){setSt('err','Elige con qué datos quedarte: toca la nube.');return open('<h2>Ya hay datos en GitHub</h2><p>Este dispositivo tiene otros distintos. ¿Con cuáles te quedas?</p><button class="big g" data-x="g">Usar los de GitHub</button><button class="big" data-x="l">Sustituirlos por los de aquí</button>',x=>{link(c,x==='g'?null:f)})}
   link(c,null)}
  catch(e){if(n===nc)setSt(e.off?'off':'err',e.off?'No hay conexión con GitHub. Se reintentará al volver.':e.message)}}
 /* m: null = quedarse con GitHub, 1 = ya está igual, archivo = sustituirlo por lo de aquí */
 function link(c,m){if(m===null){base=null;sha=null}else if(m!==1){base=txt(m.d);sha=m.sha}
- G.k=fijo(c);cfg={...c,k:G.k};saveG();store();later(250);toast('Conectado con GitHub')}
+ G.k=fijo(c);cfg={...c,k:G.k};etag=null;saveG();store();later(250);toast('Conectado con GitHub')}
 /* la nube sincroniza; si no se puede, lleva a Ajustes, donde se explica */
 let aviso=false;$('nube').onclick=()=>{if(cfg){aviso=true;sync()}else{setTab('a');if(lleno(G))enlazar()}};
-$('bx').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([toXlsx(clean(S))],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=nom(G).split('/').pop();document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Excel descargado')};
+$('bx').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await toXlsx(clean(S))],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=nom(G).split('/').pop();document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Excel descargado')};
 $('bd').onclick=async()=>{const box=$('diag'),b=$('bd'),c={...G},L=[];box.hidden=false;b.disabled=true;
  const add=(s,t,d='')=>{L.push([s,t,d]);box.innerHTML=L.map(([s,t,d])=>`<div class="dg"><i class="${s}">${({ok:'✓',ko:'✕',wa:'!'})[s]}</i><div><b>${E(t)}</b>${d?`<small>${E(d)}</small>`:''}</div></div>`).join('')};
  const u=`https://api.github.com/repos/${encodeURIComponent(c.o)}/${encodeURIComponent(c.r)}`,get=x=>fetch(x,{headers:{Authorization:'Bearer '+c.t,Accept:'application/vnd.github+json'},cache:'no-store'});
@@ -540,13 +547,12 @@ $('bd').onclick=async()=>{const box=$('diag'),b=$('bd'),c={...G},L=[];box.hidden
   if(cfg){while(running)await new Promise(q=>setTimeout(q,150));await sync();add(st==='ok'?'ok':st==='wait'?'wa':'ko','Sincronización',st==='ok'?'Todo correcto':msg||ST[st])}
   else{add('wa','Sincronización','Este dispositivo aún no está enlazado con esos datos.');enlazar();box.hidden=false}
  }catch(e){add('ko','Error',e.own?e.message:'No se pudo contactar con GitHub.')}finally{b.disabled=false}};
-function firstDlg(c){open(H('Primera vez')+`<p id="f-er">El repositorio está vacío. Pega los datos que copiaste del boceto.</p><label>Datos<textarea id="f-js" autocomplete="off" spellcheck="false"></textarea></label><button class="big g" data-x="p">Guardar en GitHub</button>${S.length?'<button class="big" data-x="l">Usar los de este dispositivo</button>':'<button class="big" data-x="v">Empezar sin datos</button>'}`,x=>{
-  let d=x==='l'?S:x==='v'?[]:null;if(x==='p'){try{d=clean(JSON.parse($('f-js').value))}catch{}if(!d)return bad('f-js','Ese texto no son los datos del boceto. Cópialos otra vez enteros.')}
-  const er=$('f-er'),bs=dlg.querySelectorAll('.big');er.className='';er.textContent='Guardando…';bs.forEach(b=>b.disabled=true);
-  (async()=>{try{const t=txt(d),r=await putF(c,t);if(!r.ok)throw fail(r.status===404?'El token no puede escribir. Necesita «Contents: Read and write».':'No se ha podido guardar (error '+r.status+').');
-    const j=await r.json();if(!er.isConnected)return;S=clean(d);base=t;sha=j.content.sha;hist=[];fut=[];btns();render();dlg.close();link(c,1)}
-   catch(e){if(!er.isConnected)return;er.className='er';er.textContent=e.off?'No hay conexión con GitHub.':e.message;bs.forEach(b=>b.disabled=false)}})();return false})}
+function firstDlg(c){open(`<h2>Primera vez</h2><p id="f-er">El repositorio aún no tiene ${E(nom(c))}. Puedes crearlo ahora.</p>${S.length?'<button class="big g" data-x="l">Usar los datos de este dispositivo</button>':'<button class="big g" data-x="v">Empezar sin datos</button>'}`,()=>{
+  const er=$('f-er'),b=dlg.querySelector('.big');er.className='';er.textContent='Guardando…';b.disabled=true;
+  (async()=>{try{const t=txt(S),r=await putF(c,t);if(!r.ok)throw fail(r.status===404?'El token no puede escribir. Necesita «Contents: Read and write».':'No se ha podido guardar (error '+r.status+').');
+    const j=await r.json();if(!er.isConnected)return;base=t;sha=j.content.sha;dlg.close();link(c,1)}
+   catch(e){if(!er.isConnected)return;er.className='er';er.textContent=e.off?'No hay conexión con GitHub.':e.message;b.disabled=false}})();return false})}
 
 $('add').onclick=()=>svcDlg(-1);
-render();if(!DEMO)start();
+render();start();
 }</script></body></html>
