@@ -75,6 +75,9 @@ tfoot button{font-weight:600;color:var(--mut);text-align:left;padding-left:16px}
 .st #kp[aria-pressed=true]{background:var(--yel);color:#17171a}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:4;background:#17171a;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 1px #fff3;pointer-events:none;opacity:0;transition:opacity .2s}#toast.on{opacity:1}
 dialog{border:0;border-radius:28px;padding:20px;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0007}
+/* aparición de las ventanas */
+dialog.in{animation:sale .36s cubic-bezier(.2,1.25,.35,1) both}dialog[open]::backdrop{animation:fondo .24s ease-out both}
+@keyframes sale{from{opacity:0;transform:translateY(36px) scale(.92)}45%{opacity:1}to{opacity:1;transform:none}}@keyframes fondo{from{opacity:0}}
 :root[data-modo=dark] dialog{box-shadow:0 0 0 1px #ffffff24,0 20px 60px #000b}
 :root[data-modo=dark] dialog::backdrop{background:#a0a0a052}
 :root[data-modo=dark] body:has(dialog[open])>:is(header,#area,#dock){filter:blur(9px)}
@@ -130,7 +133,7 @@ textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid v
 <button class="big b or" id="bd"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Diagnosticar conexión</button>
 <div class="box" id="diag" style="margin-top:12px" hidden></div>
 <p class="nota">Los datos se guardan al cambiar cada campo. El token se queda solo en este dispositivo. Los cambios se suben solos al Excel unos segundos después de guardar; si no hay conexión, se suben al recuperarla.</p>
-<p id="foot">Familias v0.2.5, creada por Pedro González.</p></div></section></div>
+<p id="foot">Familias v0.2.6, creada por Pedro González.</p></div></section></div>
 <div id="toast" role="status"></div>
 <div id="dock">
 <nav id="tabs" aria-label="Pestañas"><div id="lens"></div>
@@ -298,7 +301,7 @@ const place=()=>{if(!vv)return;const tec=dlg.open&&vv.scale<1.05&&document.docum
  const f=document.activeElement;if(dlg.contains(f)&&/INPUT|TEXTAREA/.test(f.tagName)){const a=f.getBoundingClientRect(),b=dlg.getBoundingClientRect();if(a.bottom>b.bottom-12)dlg.scrollTop+=a.bottom-b.bottom+24;else if(a.top<b.top+50)dlg.scrollTop-=b.top+50-a.top}};
 if(vv)for(const n of['resize','scroll'])vv.addEventListener(n,place);dlg.addEventListener('close',()=>{dlg.style.cssText='';scrollTo(0,0)});dlg.addEventListener('focusin',()=>setTimeout(place,60))}
 /* ventanas */
-const open=(h,on)=>{dlg.onclose=null;let done=false;const bye=()=>{done=true;setTimeout(()=>dlg.close(),130)};dlg.innerHTML='<div id="shut"><button aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m7.5 7.5 9 9M16.5 7.5l-9 9"/></svg></button></div>'+h;$('shut').firstChild.onclick=()=>{if(!done)bye()};dlg.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!done&&on(b.dataset.x)!==false)bye()});if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+const open=(h,on)=>{dlg.onclose=null;let done=false;const bye=()=>{done=true;setTimeout(()=>dlg.close(),130)};dlg.innerHTML='<div id="shut"><button aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m7.5 7.5 9 9M16.5 7.5l-9 9"/></svg></button></div>'+h;$('shut').firstChild.onclick=()=>{if(!done)bye()};dlg.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!done&&on(b.dataset.x)!==false)bye()});dlg.classList.remove('in');if(!dlg.open)dlg.showModal();void dlg.offsetWidth;dlg.classList.add('in');dlg.scrollTop=0};
 dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
 const F=(id,l,v,x='')=>`<label>${l}<input id="${id}" value="${E(v)}" autocomplete="off" ${x}></label>`,V=i=>$(i).value.trim();
 const bad=(i,m)=>{const e=$(i);e.setCustomValidity(m);e.reportValidity();e.oninput=()=>e.setCustomValidity('');return false};
