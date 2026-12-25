@@ -136,7 +136,7 @@ textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid v
 <button class="big b or" id="bd"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Diagnosticar conexión</button>
 <div class="box" id="diag" style="margin-top:12px" hidden></div>
 <p class="nota">Los datos se guardan al cambiar cada campo. El token se queda solo en este dispositivo. Los cambios se suben solos al Excel unos segundos después de guardar; si no hay conexión, se suben al recuperarla.</p>
-<p id="foot">Familias v0.2.7, creada por Pedro González.</p></div></section></div>
+<p id="foot">Familias v0.2.8, creada por Pedro González.</p></div></section></div>
 <div id="toast" role="status"></div>
 <div id="dock">
 <nav id="tabs" aria-label="Pestañas"><div id="lens"></div>
@@ -200,7 +200,7 @@ const next=s=>{let b=-1,bd;s.d.forEach((t,i)=>{const d=when(t);if(d&&(!bd||d<bd)
 
 function render(){
  sheet.innerHTML=S.map((s,i)=>{const nx=next(s);return `<section class="svc" id="v-${E(s.id)}">
-<button class="top" data-s="${i}" style="background:${E(s.bg)};color:${E(s.fg)}"><b>${E(s.name)}</b><span>Pago por usuario: <strong>${E(s.pay)}</strong><br>Pago oficial: <strong>${E(s.off)}</strong></span></button>
+<button class="top" data-s="${i}" style="background:${E(s.bg)};color:${E(s.fg)}"><b>${E(s.name)}</b><span>Pago por persona: <strong>${E(s.pay)}</strong><br>Pago oficial: <strong>${E(s.off)}</strong></span></button>
 <table><colgroup>${wid(s).map(w=>`<col style="width:${w}px">`).join('')}${'<col>'.repeat(12)}</colgroup>
 <thead><tr>${['NOMBRE',s.c2,s.c3].map((t,k)=>`<th>${E(t)}<span class="rz" data-r="${i},${k}"></span></th>`).join('')}${s.d.map((d,c)=>`<th class="${c===nx?'nx':''}"><button class="${d.length>7?'l':''}" data-h="${i},${c}" aria-label="Columna ${E(d)||'sin fecha'}">${E(d)}</button></th>`).join('')}</tr></thead>
 <tbody>${s.p.map((p,r)=>`<tr>${['n','a','b'].map((k,j)=>`<td><button class="t ${p[k].length*7>wid(s)[j]-5?'sm':''}" data-p="${i},${r}" title="${E(p[k])}">${E(p[k])}</button></td>`).join('')}${p.c.map((_,c)=>`<td><button class="c" data-c="${i},${r},${c}"><span></span></button></td>`).join('')}</tr>`).join('')}</tbody>
@@ -318,19 +318,19 @@ const bad=(i,m)=>{const e=$(i);e.setCustomValidity(m);e.reportValidity();e.oninp
 function cellDlg(i,r,c){const s=S[i],p=s.p[r],v=p.c[c];let per=false;
  open(`<h2 tabindex="-1" autofocus style="outline:0">${E(p.n)}</h2><p>${E(s.name)}, ${E(larga(s.d[c]))}</p>
 ${s.m>1?`<div class="seg st" id="ps"><button aria-pressed="true">Solo este mes</button><button aria-pressed="false">Todo el periodo</button></div>`:''}
-${F('f-am','Importe por casilla (€)',String(typeof v==='number'?v:s.q).replace('.',','))}
+${F('f-am','Importe por persona (€)',String(typeof v==='number'?v:s.q).replace('.',','))}
 <button class="big k" data-x="k">Pagado</button><button class="big y" data-x="p">Pendiente</button><button class="big" data-x="x">Vaciar</button>`,
  x=>{const a=num(V('f-am'));if(x==='k'&&a===null)return bad('f-am','Escribe un importe válido');snap();mark(i,r,c,x,per,a)});
  if($('ps'))$('ps').onclick=e=>{const b=e.target.closest('button');if(b){press($('ps'),b);per=b===$('ps').lastElementChild}}}
 function selDlg({i,r0,r1,c0,c1}){const s=S[i],np=r1-r0+1,nc=c1-c0+1,n=np*nc,f=c=>larga(s.d[c]),tot=()=>{const a=num($('f-am').value);$('f-to').textContent=a===null?'':`${n} casillas × ${eur(a)} = ${eur(a*n)}`};
  open(`<h2 tabindex="-1" autofocus style="outline:0">${n} casillas</h2><p>${E(s.name)}, ${np===1?E(s.p[r0].n):np+' personas'}, ${E(f(c0))}${nc>1?' a '+E(f(c1)):''}</p>
-${F('f-am','Importe por casilla (€)',String(s.q).replace('.',','))}<p id="f-to"></p>
+${F('f-am','Importe por persona (€)',String(s.q).replace('.',','))}<p id="f-to"></p>
 <button class="big k" data-x="k">Pagado: rellenar con el importe</button><button class="big y" data-x="p">Pendiente</button><button class="big" data-x="x">Vaciar</button>`,
  x=>{const a=num(V('f-am'));if(x==='k'&&a===null)return bad('f-am','Escribe un importe válido');snap();for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)s.p[r].c[c]=x==='k'?a:x==='p'?'p':null;save();paint();toast(`${n} casillas: ${x==='k'?'pagado '+eur(a*n):x==='p'?'pendientes':'vacías'}`)});
  dlg.onclose=selOff;$('f-am').addEventListener('input',tot);tot()}
 function colDlg(i,c){const s=S[i];
  open(`<h2 tabindex="-1" autofocus style="outline:0">${E(s.name)}, ${E(larga(s.d[c]))}</h2><p>Se aplica a toda la columna${s.m>1?` y las siguientes, hasta ${s.m} meses`:''}.</p>
-<button class="big y" data-x="p">Pedir el pago a todos</button><button class="big k" data-x="k">Todos han pagado</button>${s.m>1?`<button class="big" data-x="x">Vaciar los ${s.m} meses</button>`:''}
+<button class="big y" data-x="p">Todos como pendientes</button><button class="big k" data-x="k">Todos han pagado</button>${s.m>1?`<button class="big" data-x="x">Vaciar los ${s.m} meses</button>`:''}
 <p style="margin:18px 0 0">Cuando te cobren la mensualidad, borra solo esta columna:</p><button class="big b" data-x="c">Ya me han cobrado</button><div style="height:18px"></div>
 ${F('f-d','Fecha de esta columna (4 ENE o 10/04/2026)',s.d[c])}<button class="big g" data-x="d">Guardar fecha</button>`,
  x=>{if(x==='c'){const fal=s.p.filter(p=>p.c[c]==='p').map(p=>p.n),ya=()=>{snap();s.p.forEach(p=>p.c[c]=null);save();paint();toast('Mensualidad cobrada: columna '+s.d[c].toLowerCase()+' borrada')};
@@ -350,7 +350,7 @@ function ask(t,d,yes,lab='Eliminar'){const a=performance.now(),ok=confirm(t+'\n'
 function svcDlg(i){const nw=i<0,s=nw?{id:uid('s'),name:'',bg:'#0b6e6e',fg:'#ffffff',pay:'',off:'',c2:'Email',c3:'Teléfono',d:MES.map(m=>'1 '+m),q:0,m:1,p:[]}:S[i];
  const mo=s.d.every((t,k)=>t.endsWith(' '+MES[k]));
  open(`<h2 tabindex="-1" autofocus style="outline:0">${nw?'Nueva suscripción':'Editar suscripción'}</h2><p>${nw?'Después podrás añadir a las personas.':E(s.name)}</p>${F('f-nm','Nombre',s.name)}
-<div class="two">${F('f-bg','Color de fondo',s.bg,'type="color"')}${F('f-fg','Color del texto',s.fg,'type="color"')}${F('f-py','Pago por usuario',s.pay,'placeholder="20,00€ cada 4 meses"')}${F('f-of','Pago oficial',s.off,'placeholder="29,99€ al mes"')}${F('f-q','Importe por usuario (€)',String(s.q).replace('.',','),'inputmode="decimal"')}${F('f-m','Meses por usuario',s.m,'inputmode="numeric"')}${F('f-2','Segunda columna',s.c2)}${F('f-3','Tercera columna',s.c3)}</div>
+<div class="two">${F('f-bg','Color de fondo',s.bg,'type="color"')}${F('f-fg','Color del texto',s.fg,'type="color"')}${F('f-py','Pago por persona',s.pay,'placeholder="20,00€ cada 4 meses"')}${F('f-of','Pago oficial',s.off,'placeholder="29,99€ al mes"')}${F('f-q','Importe por persona (€)',String(s.q).replace('.',','),'inputmode="decimal"')}${F('f-m','Meses por persona',s.m,'inputmode="numeric"')}${F('f-2','Segunda columna',s.c2)}${F('f-3','Tercera columna',s.c3)}</div>
 ${mo?F('f-dy','Día de cobro',parseInt(s.d[0]),'inputmode="numeric"'):''}
 <button class="big g" data-x="s">Guardar</button>${nw?'':`<button class="big del" data-x="d">Eliminar suscripción</button>`}`,
  x=>{if(x==='s'&&!V('f-nm'))return bad('f-nm','Falta el nombre');
@@ -422,7 +422,7 @@ async function fromXlsx(u){
  const V=(l,n)=>g.get(l+n)?.v??null,Tx=(l,n)=>T(V(l,n)),mon=v=>typeof v==='number'?v:typeof v==='string'&&/\d/.test(v)?num(v):null,out=[],ids=new Set(),uniq=(i,S)=>{let k=i,n=2;while(S.has(k))k=i+'_'+n++;S.add(k);return k};
  const fecha=v=>{if(typeof v!=='number')return T(v);const d=new Date(Math.round((v-25569)*864e5)),p=n=>String(n).padStart(2,'0');return`${p(d.getUTCDate())}/${p(d.getUTCMonth()+1)}/${d.getUTCFullYear()}`};
  for(let r=3;r<=max;r++){if(Tx('B',r).trim().toUpperCase()!=='NOMBRE'||!T(V('B',r-2)))continue;
-  let m={};try{m=JSON.parse(Tx('R',r-2))||{}}catch{}const sub=/^\s*Pago por usuario:\s?(.*?)\s*\|\s*Pago \w+:\s?(.*)$/i.exec(Tx('B',r-1)),name=Tx('B',r-2),f=g.get('B'+(r-2)).f,P=new Set(),mo=[...COL.slice(4,16)];
+  let m={};try{m=JSON.parse(Tx('R',r-2))||{}}catch{}const sub=/^\s*Pago por (?:usuario|persona):\s?(.*?)\s*\|\s*Pago \w+:\s?(.*)$/i.exec(Tx('B',r-1)),name=Tx('B',r-2),f=g.get('B'+(r-2)).f,P=new Set(),mo=[...COL.slice(4,16)];
   const s={id:uniq(T(m.id||'s_'+name),ids),name,bg:m.bg||(f?'#'+f.toLowerCase():'#404040'),fg:m.fg||'#ffffff',pay:sub?sub[1]:Tx('B',r-1),off:sub?sub[2]:'',c2:Tx('C',r),c3:Tx('D',r),d:mo.map(c=>fecha(V(c,r))),p:[]};if(m.w)s.w=m.w;
   for(let k=r+1;k<=max&&(Tx('B',k).trim()||Tx('R',k));k++){const i=Tx('R',k),me=i[0]==='*';s.p.push({id:uniq((me?i.slice(1):i)||'p_'+Tx('B',k),P),n:Tx('B',k),a:Tx('C',k),b:Tx('D',k),me:me?1:0,c:mo.map(c=>{const x=g.get(c+k),n=mon(x?.v);return n!==null?Math.round(n*100)/100:yel(x?.f)?'p':null})})}
   if(m.au)s.au=m.au;if(m.av!==undefined)s.av=m.av;s.m=+m.m||+(/cada (\d+) mes/i.exec(s.pay)||[])[1]||1;s.q=typeof m.q==='number'?m.q:s.p.flatMap(p=>p.c).filter(v=>typeof v==='number').at(-1)||0;out.push(s)}
