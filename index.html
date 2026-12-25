@@ -56,7 +56,7 @@ th{background:var(--head);font-size:12px;height:33px}
 td button,th button{width:100%;height:100%;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 5px}
 .c{font-weight:700;font-variant-numeric:tabular-nums;padding:3px!important}
 .c span{display:grid;place-items:center;height:100%;border-radius:8px}
-.c.p span{background:var(--yel)}.c{user-select:none;-webkit-user-select:none}.c.sel{background:color-mix(in srgb,var(--blu) 26%,transparent)}.c.sel span{box-shadow:inset 0 0 0 2px var(--blu)}
+.c.p span{background:var(--yel)}#sheet{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.c.sel{background:color-mix(in srgb,var(--blu) 26%,transparent)}.c.sel span{box-shadow:inset 0 0 0 2px var(--blu)}
 @media(hover:hover){.c:hover span,td .t:hover{background:var(--hov)}.c.p:hover span{background:#f2d000}}
 th.nx button{width:calc(100% - 6px);height:calc(100% - 6px);margin:3px;border-radius:8px;padding:0;background:var(--ink);color:var(--card)}
 th{position:relative}.rz{position:absolute;right:0;top:0;width:11px;height:100%;cursor:col-resize;touch-action:none}.rz::after{content:'';position:absolute;right:1px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--mut);opacity:0}.rz:hover::after,.rz.on::after{opacity:1}@media(hover:none){.rz{display:none}}
@@ -130,7 +130,7 @@ textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid v
 <button class="big b or" id="bd"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Diagnosticar conexión</button>
 <div class="box" id="diag" style="margin-top:12px" hidden></div>
 <p class="nota">Los datos se guardan al cambiar cada campo. El token se queda solo en este dispositivo. Los cambios se suben solos al Excel unos segundos después de guardar; si no hay conexión, se suben al recuperarla.</p>
-<p id="foot">Familias v0.2.3, creada por Pedro González.</p></div></section></div>
+<p id="foot">Familias v0.2.5, creada por Pedro González.</p></div></section></div>
 <div id="toast" role="status"></div>
 <div id="dock">
 <nav id="tabs" aria-label="Pestañas"><div id="lens"></div>
@@ -234,11 +234,22 @@ function mark(i,r,c,t,per,amt){const s=S[i],k=cells(s,r,c,per,t);k.forEach(j=>s.
 const ids=x=>x.split(',').map(Number);
 /* escritorio: arrastrar con el ratón selecciona un rectángulo de casillas de una suscripción */
 let sel=null;const selR=()=>{const {a,b}=sel,o=(x,y)=>x<y?[x,y]:[y,x],[r0,r1]=o(a[1],b[1]),[c0,c1]=o(a[2],b[2]);return{i:a[0],r0,r1,c0,c1}},selOff=()=>sheet.querySelectorAll('.c.sel').forEach(x=>x.classList.remove('sel'));
-function selPinta(){const q=selR(),uno=q.r0===q.r1&&q.c0===q.c1;sheet.querySelectorAll(`#v-${CSS.escape(S[q.i].id)} .c`).forEach(x=>{const [,r,c]=ids(x.dataset.c);x.classList.toggle('sel',!uno&&r>=q.r0&&r<=q.r1&&c>=q.c0&&c<=q.c1)})}
+function selPinta(){const q=selR(),uno=!sel.t&&q.r0===q.r1&&q.c0===q.c1;sheet.querySelectorAll(`#v-${CSS.escape(S[q.i].id)} .c`).forEach(x=>{const [,r,c]=ids(x.dataset.c);x.classList.toggle('sel',!uno&&r>=q.r0&&r<=q.r1&&c>=q.c0&&c<=q.c1)})}
 sheet.addEventListener('pointerdown',e=>{const b=e.target.closest('.c');if(e.pointerType!=='mouse'||e.button||!b)return;const x=ids(b.dataset.c);sel={a:x,b:x}});
-sheet.addEventListener('pointerover',e=>{if(!sel)return;if(!(e.buttons&1)){sel=null;selOff();return}const b=e.target.closest('.c');if(!b)return;const x=ids(b.dataset.c);if(x[0]!==sel.a[0])return;sel.b=x;selPinta()});
-document.addEventListener('pointerup',()=>{if(!sel)return;const q=selR();sel=null;if(q.r0!==q.r1||q.c0!==q.c1)setTimeout(()=>selDlg(q),0)});
-document.addEventListener('pointercancel',()=>{sel=null;selOff()});
+sheet.addEventListener('pointerover',e=>{if(!sel||sel.t)return;if(!(e.buttons&1)){sel=null;selOff();return}const b=e.target.closest('.c');if(!b)return;const x=ids(b.dataset.c);if(x[0]!==sel.a[0])return;sel.b=x;selPinta()});
+document.addEventListener('pointerup',()=>{if(!sel||sel.t)return;const q=selR();sel=null;if(q.r0!==q.r1||q.c0!==q.c1)setTimeout(()=>selDlg(q),0)});
+document.addEventListener('pointercancel',()=>{if(sel?.t)return;sel=null;selOff()});
+/* móvil y tablet: mantener pulsada una casilla empieza la selección; sin mantener, el dedo mueve la hoja */
+let lt=0,lp=null;const lFin=()=>{clearTimeout(lt);lp=null;if(sel?.t){sel=null;selOff()}};
+const bajo=(x,y)=>{const b=document.elementsFromPoint(x,y).map(n=>n.closest?.('.c')).find(Boolean);return b?ids(b.dataset.c):null};
+const lMueve=()=>{const x=bajo(lp.x,lp.y);if(x&&x[0]===sel.a[0]&&String(x)!==String(sel.b)){sel.b=x;selPinta()}};
+function lBorde(){if(!sel?.t||!lp)return;const r=stage.getBoundingClientRect(),v=(p,a,b)=>p<a+36?-7:p>b-36?7:0,dx=v(lp.x,r.left,r.right),dy=v(lp.y,r.top,r.bottom-84);if(lp.mov&&(dx||dy)){stage.scrollBy(dx,dy);lMueve()}requestAnimationFrame(lBorde)}
+stage.addEventListener('touchstart',e=>{lFin();const b=e.target.closest('.c'),t=e.touches[0];if(e.touches.length>1||!b)return;lp={x:t.clientX,y:t.clientY,x0:t.clientX,y0:t.clientY};
+ lt=setTimeout(()=>{if(!lp||dlg.open)return;const x=ids(b.dataset.c);sel={a:x,b:x,t:true};selPinta();navigator.vibrate?.(12);requestAnimationFrame(lBorde)},380)},{passive:true});
+stage.addEventListener('touchmove',e=>{if(!lp)return;const t=e.touches[0];lp.x=t.clientX;lp.y=t.clientY;const l=Math.hypot(t.clientX-lp.x0,t.clientY-lp.y0);if(!sel?.t){if(l>9)lFin();return}e.preventDefault();if(l>9)lp.mov=true;lMueve()},{passive:false});
+stage.addEventListener('touchend',e=>{if(!sel?.t){clearTimeout(lt);lp=null;return}e.preventDefault();const q=selR();clearTimeout(lt);lp=null;sel=null;if(q.r0===q.r1&&q.c0===q.c1){selOff();cellDlg(q.i,q.r0,q.c0)}else selDlg(q)},{passive:false});
+stage.addEventListener('touchcancel',lFin);
+sheet.addEventListener('contextmenu',e=>{if(lp||sel?.t)e.preventDefault()});
 let rz=null;
 sheet.addEventListener('pointerdown',e=>{const h=e.target.closest('.rz');if(!h||e.button)return;e.preventDefault();const [i,k]=ids(h.dataset.r);rz={i,k,h,x:e.clientX,w:[...wid(S[i])],cols:[...sheet.querySelectorAll('table')].map(t=>t.querySelectorAll('col')),moved:false};h.classList.add('on');h.setPointerCapture(e.pointerId)});
 sheet.addEventListener('pointermove',e=>{if(!rz)return;const n=clampW(rz.w[rz.k]+(e.clientX-rz.x)/z);if(!rz.moved){if(Math.abs(e.clientX-rz.x)<3)return;snap();rz.moved=true}const w=[...rz.w];w[rz.k]=n;S.forEach(s=>s.w=[...w]);rz.cols.forEach(c=>w.forEach((x,k)=>c[k].style.width=x+'px'));setW();size()});
@@ -306,13 +317,13 @@ ${F('f-am','Importe por casilla (€)',String(s.q).replace('.',','))}<p id="f-to
  dlg.onclose=selOff;$('f-am').addEventListener('input',tot);tot()}
 function colDlg(i,c){const s=S[i];
  open(`<h2 tabindex="-1" autofocus style="outline:0">${E(s.name)}, ${E(s.d[c].toLowerCase()||'sin fecha')}</h2><p>Se aplica a toda la columna${s.m>1?` y las siguientes, hasta ${s.m} meses`:''}.</p>
-<button class="big y" data-x="p">Pedir el pago a todos</button><button class="big k" data-x="k">Todos los pendientes han pagado</button>${s.m>1?`<button class="big" data-x="x">Vaciar los ${s.m} meses</button>`:''}
+<button class="big y" data-x="p">Pedir el pago a todos</button><button class="big k" data-x="k">Todos han pagado</button>${s.m>1?`<button class="big" data-x="x">Vaciar los ${s.m} meses</button>`:''}
 <p style="margin:18px 0 0">Cuando te cobren la mensualidad, borra solo esta columna:</p><button class="big b" data-x="c">Ya me han cobrado</button><div style="height:18px"></div>
 ${F('f-d','Fecha de esta columna (4 ENE o 10/04/2026)',s.d[c])}<button class="big g" data-x="d">Guardar fecha</button>`,
  x=>{if(x==='c'){const fal=s.p.filter(p=>p.c[c]==='p').map(p=>p.n),ya=()=>{snap();s.p.forEach(p=>p.c[c]=null);save();paint();toast('Mensualidad cobrada: columna '+s.d[c].toLowerCase()+' borrada')};
    if(!fal.length)return ya();ask(`¿Borrar la columna ${s.d[c].toLowerCase()}?`,`${fal.length===1?'Aún falta':'Aún faltan'} por pagar: ${fal.join(', ')}. Se perderá ese aviso.`,ya,'Borrar columna');return false}
   snap();if(x==='d'){s.d[c]=V('f-d').toUpperCase();save();render();return}
-  for(const j of periodo(s,c))s.p.forEach(p=>{const v=p.c[j];if(x==='x')p.c[j]=null;else if(x==='k'){if(v==='p')p.c[j]=s.q}else if(v===null)p.c[j]=p.me?s.q:'p'});save();paint();toast('Columna actualizada')})}
+  for(const j of periodo(s,c))s.p.forEach(p=>{const v=p.c[j];if(x==='x')p.c[j]=null;else if(x==='k'){if(typeof v!=='number')p.c[j]=s.q}else if(v===null)p.c[j]=p.me?s.q:'p'});save();paint();toast('Columna actualizada')})}
 function perDlg(i,r){const s=S[i],p=s.p[r]||{id:uid('p'),n:'',a:'',b:'',c:Array(12).fill(null)};
  open(`<h2 tabindex="-1" autofocus style="outline:0">${r<0?'Añadir persona':'Editar persona'}</h2><p>${E(s.name)}</p>${F('f-n','Nombre',p.n)}${F('f-a',E(s.c2),p.a)}${F('f-b',E(s.c3),p.b)}
 <label class="ck"><input type="checkbox" id="f-me" ${p.me?'checked':''}>Soy yo: al pedir el pago, contar como pagado</label>
@@ -418,7 +429,7 @@ function drawN(){drawG();const b=$('nube');const t='GitHub: '+(DEMO?'en el bocet
 $('vb').onclick=()=>cfg||DEMO?svcDlg(-1):setTab('a');
 const setSt=(x,m='')=>{st=x;msg=m;drawN();if(aviso&&x!=='sync'&&x!=='wait'){aviso=false;toast(x==='ok'?'Sincronizado':x==='off'?'Sin conexión: se enviará al volver':'No se ha podido sincronizar');if(x==='err')setTab('a')}};
 const later=ms=>{clearTimeout(timer);timer=setTimeout(sync,ms)};
-const busy=()=>dlg.open||down||!!rz||!!pin;
+const busy=()=>dlg.open||!!sel||down||!!rz||!!pin;
 for(const [n,v] of[['pointerdown',true],['pointerup',false],['pointercancel',false]])document.addEventListener(n,()=>down=v,true);
 
 const b64=u=>{let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
