@@ -4,8 +4,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Familias"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#e8e6e1"><meta name="robots" content="noindex">
 <style>
-:root{color-scheme:light!important;--bg:#e8e6e1;--card:#fff;--head:#dcdad5;--sum:#efede9;--line:#d5d2cb;--ink:#17171a;--mut:#5d5b57;--glass:#ffffffe8;--yel:#ffe100;--ring:#0000;--hov:#0000000f;--tint:#00000021;--red:#c00000;--grn:#15803d;--blu:#007aff;--vid:#ffffffd9;--lens:#7676802e;--vsh:0 0 0 .5px #ffffffc0,0 10px 34px #0002,0 1px 3px #0001,inset 0 1px 0 #ffffffe6;--ong:#fff;--act:#17171a;--on:#fff}
-:root[data-modo=dark]{color-scheme:dark!important;--bg:#000;--card:#141414;--head:#262626;--sum:#1e1e1e;--line:#333;--ink:#f5f5f5;--mut:#a8a8a8;--glass:#1f1f1fec;--ring:#303030;--hov:#ffffff17;--tint:#ffffff2e;--red:#ff6b6b;--grn:#34c759;--blu:#0a84ff;--vid:#1c1c1ee0;--lens:#ffffff24;--vsh:0 0 0 .5px #ffffff30,0 10px 34px #0008,inset 0 1px 0 #ffffff29;--ong:#000;--act:#f5f5f5;--on:#141414}
+:root{color-scheme:light!important;--bg:#e8e6e1;--card:#fff;--head:#dcdad5;--sum:#efede9;--line:#d5d2cb;--ink:#17171a;--mut:#5d5b57;--glass:#ffffffe8;--yel:#ffe100;--ring:#0000;--hov:#0000000f;--tint:#00000021;--red:#c00000;--grn:#34c759;--rjo:#ff3b30;--blu:#007aff;--vid:#ffffffd9;--lens:#7676802e;--vsh:0 0 0 .5px #ffffffc0,0 10px 34px #0002,0 1px 3px #0001,inset 0 1px 0 #ffffffe6;--ong:#fff;--act:#17171a;--on:#fff}
+:root[data-modo=dark]{color-scheme:dark!important;--bg:#000;--card:#141414;--head:#262626;--sum:#1e1e1e;--line:#333;--ink:#f5f5f5;--mut:#a8a8a8;--glass:#1f1f1fec;--ring:#303030;--hov:#ffffff17;--tint:#ffffff2e;--red:#ff6b6b;--grn:#30d158;--rjo:#ff453a;--blu:#0a84ff;--vid:#1c1c1ee0;--lens:#ffffff24;--vsh:0 0 0 .5px #ffffff30,0 10px 34px #0008,inset 0 1px 0 #ffffff29;--ong:#000;--act:#f5f5f5;--on:#141414}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif}
@@ -91,7 +91,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}
 label input:not([type=checkbox]){display:block;width:100%;height:46px;margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:0 13px;font-size:16px}
 label input[type=color]{padding:5px}label.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;height:22px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.two>*{min-width:0}
-.big{display:block;width:100%;min-height:48px;border-radius:24px;font-weight:600;background:var(--sum);margin-top:8px}.big.y{background:var(--yel);color:#17171a}.big.k{background:var(--act);color:var(--on)}.big.g{background:var(--grn);color:var(--ong)}.big.del{background:#c62828;color:#fff}
+.big{display:block;width:100%;min-height:48px;border-radius:24px;font-weight:600;background:var(--sum);margin-top:8px}.big.y{background:var(--yel);color:#17171a}.big.k{background:var(--act);color:var(--on)}.big.g{background:var(--grn);color:var(--ong)}.big.del{background:var(--rjo);color:#fff}
 /* ratón encima y pulsación */
 button,#shut svg,.c span{transition:transform .13s ease-out,box-shadow .13s ease-out,background-color .13s ease-out}
 @media(hover:hover) and (pointer:fine){:is(.ib,.chip,.seg button,.big,.top,th button,#ord button):not(:disabled):hover,#shut button:hover svg{box-shadow:inset 0 0 0 200px var(--tint)}}
@@ -136,7 +136,7 @@ textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid v
 <button class="big b or" id="bd"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Diagnosticar conexión</button>
 <div class="box" id="diag" style="margin-top:12px" hidden></div>
 <p class="nota">Los datos se guardan al cambiar cada campo. El token se queda solo en este dispositivo. Los cambios se suben solos al Excel unos segundos después de guardar; si no hay conexión, se suben al recuperarla.</p>
-<p id="foot">Familias v0.2.8, creada por Pedro González.</p></div></section></div>
+<p id="foot">Familias v0.2.9, creada por Pedro González.</p></div></section></div>
 <div id="toast" role="status"></div>
 <div id="dock">
 <nav id="tabs" aria-label="Pestañas"><div id="lens"></div>
