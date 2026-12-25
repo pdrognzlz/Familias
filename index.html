@@ -37,7 +37,7 @@ header::after{content:'';position:absolute;left:0;right:0;top:100%;height:30px;p
 <button class="ib sus" id="undo" aria-label="Deshacer" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
 <button class="ib sus" id="redo" aria-label="Rehacer" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 <button class="ib wide sus" id="zout" aria-label="Alejar">−</button>
-<button class="ib sus" id="zfit" aria-label="Ajustar a la pantalla">100 %</button>
+<button class="ib sus" id="zfit" aria-label="Tamaño inicial" title="Volver al tamaño inicial">100 %</button>
 <button class="ib wide sus" id="zin" aria-label="Ampliar">+</button>
 <button class="ib" id="nube"></button>
 </header>
@@ -134,7 +134,7 @@ dialog p.er{color:var(--red);font-weight:600}
 <button class="big b or" id="bd"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Diagnosticar conexión</button>
 <div class="box" id="diag" style="margin-top:12px" hidden></div>
 <p class="nota">Los datos se guardan al cambiar cada campo. El token se queda solo en este dispositivo. Los cambios se suben solos al Excel unos segundos después de guardar; si no hay conexión, se suben al recuperarla.</p>
-<p id="foot">Familias v0.3.0, creada por Pedro González.</p></div></section></div>
+<p id="foot">Familias v0.3.1, creada por Pedro González.</p></div></section></div>
 <div id="toast" role="status"></div>
 <div id="dock">
 <nav id="tabs" aria-label="Pestañas"><div id="lens"></div>
@@ -223,11 +223,13 @@ function drawP(){const h=new Date();h.setHours(0,0,0,0);
 
 /* zoom: la hoja mide W px y se escala entera */
 const fit=()=>Math.min(1.35,stage.clientWidth/W);
+/* en escritorio se abre al 100 % y se puede alejar más; en móvil y tablet, la hoja entera a lo ancho es el punto de partida y el mínimo */
+const escr=matchMedia('(min-width:601px) and (pointer:fine)'),inicio=()=>escr.matches?1:fit(),minZ=()=>escr.matches?.3:fit();
 const off=()=>Math.max(0,(stage.clientWidth-W*z)/2);
 let alto=0;function size(){wrap.style.width=W*z+'px';wrap.style.height=alto*z+100+'px';sheet.style.transform=`scale(${z})`;$('zfit').textContent=Math.round(z*100)+' %'}
 function zoom(n,mx=stage.clientWidth/2,my=stage.clientHeight/2,px,py){
- px??=(stage.scrollLeft+mx-off())/z;py??=(stage.scrollTop+my)/z;const f=fit();z=Math.min(2.5,Math.max(f,n));fitted=z<=f+.001;size();stage.scrollLeft=px*z+off()-mx;stage.scrollTop=py*z-my}
-function layout(){if(fitted)z=fit();else z=Math.max(z,fit());size()}
+ px??=(stage.scrollLeft+mx-off())/z;py??=(stage.scrollTop+my)/z;z=Math.min(2.5,Math.max(minZ(),n));fitted=Math.abs(z-inicio())<.002;size();stage.scrollLeft=px*z+off()-mx;stage.scrollTop=py*z-my}
+function layout(){if(fitted)z=inicio();else z=Math.max(z,minZ());size()}
 const ro=new ResizeObserver(layout);ro.observe(stage);
 let pin=null,pinEnd=0;const mid=t=>{const r=stage.getBoundingClientRect();return[(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top]},dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 stage.addEventListener('touchstart',e=>{if(e.touches.length===2){e.preventDefault();const [x,y]=mid(e.touches);pin={d:dist(e.touches),z,px:(stage.scrollLeft+x-off())/z,py:(stage.scrollTop+y)/z}}},{passive:false});
@@ -235,7 +237,7 @@ stage.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDe
 for(const n of['touchend','touchcancel'])stage.addEventListener(n,e=>{if(pin&&e.touches.length<2){pin=null;pinEnd=Date.now()}});
 for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 stage.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=stage.getBoundingClientRect();zoom(z*Math.exp(-e.deltaY*.004),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
-$('zin').onclick=()=>zoom(z*1.25);$('zout').onclick=()=>zoom(z/1.25);$('zfit').onclick=()=>zoom(0);
+$('zin').onclick=()=>zoom(z*1.25);$('zout').onclick=()=>zoom(z/1.25);$('zfit').onclick=()=>zoom(inicio());
 
 /* marcar */
 function cells(s,r,c,per,t){const v=s.p[r].c;if(!per||s.m<2)return[c];
@@ -292,7 +294,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t
 const press=(g,b)=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const step=(a,b,m)=>{if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.pop());btns();save();render();toast(m)};
 $('undo').onclick=()=>step(hist,fut,'Deshecho');$('redo').onclick=()=>step(fut,hist,'Rehecho');
-$('pagos').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;setTab('s');const el=$('v-'+S[+b.dataset.j].id);if(z<.5)zoom(.85);stage.scrollTo({left:0,top:el.offsetTop*z-(matchMedia('(max-width:600px),(pointer:coarse)').matches?26:8),behavior:'auto'})};
+$('pagos').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;setTab('s');const el=$('v-'+S[+b.dataset.j].id);if(z<.5&&!escr.matches)zoom(.85);stage.scrollTo({left:0,top:el.offsetTop*z-(matchMedia('(max-width:600px),(pointer:coarse)').matches?26:8),behavior:'auto'})};
 
 /* la pulsación dura al menos 130 ms para que se vea también en un toque rápido */
 {let b=null,t=0;const up=()=>{if(!b)return;const x=b;b=null;setTimeout(()=>x.classList.remove('dn'),Math.max(0,130-(Date.now()-t)))};
