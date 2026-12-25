@@ -130,7 +130,7 @@ textarea{display:block;width:100%;height:120px;margin-top:4px;border:1px solid v
 <div class="box" id="diag" style="margin-top:12px" hidden></div>
 <p class="nota">Los datos se guardan al cambiar cada campo. El token se queda solo en este dispositivo. Los cambios se suben solos al Excel unos segundos después de guardar; si no hay conexión, se suben al recuperarla.</p>
 <div id="ojb"><h3 class="mh">Suscripciones</h3><button class="big or" id="oj"><svg viewBox="0 0 24 24"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg>Ordenar suscripciones</button></div>
-<p id="foot">Familias v0.2.1, creada por Pedro González.</p></div></section></div>
+<p id="foot">Familias v0.2.2, creada por Pedro González.</p></div></section></div>
 <div id="toast" role="status"></div>
 <div id="dock">
 <nav id="tabs" aria-label="Pestañas"><div id="lens"></div>
@@ -154,7 +154,7 @@ let base=null,sha=null;
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const T=x=>String(x??''),cel=v=>v==='p'?'p':typeof v==='number'&&isFinite(v)?v:null,doce=(a,f)=>Array.from({length:12},(_,i)=>f(a?.[i]));
 function clean(x){if(!Array.isArray(x))x=x?.suscripciones;if(!Array.isArray(x)||x.some(s=>!s||typeof s!=='object'||!Array.isArray(s.p)))return null;
- return x.map((s,i)=>{const o={id:T(s.id||'s'+i),name:T(s.name),bg:T(s.bg),fg:T(s.fg),pay:T(s.pay),off:T(s.off),c2:T(s.c2),c3:T(s.c3),d:doce(s.d,T),q:+s.q||0,m:+s.m||1};if(Array.isArray(s.w)&&s.w.length===3)o.w=s.w.map(Number);
+ return x.map((s,i)=>{const o={id:T(s.id||'s'+i),name:T(s.name),bg:T(s.bg),fg:T(s.fg),pay:T(s.pay),off:T(s.off),c2:T(s.c2),c3:T(s.c3),d:doce(s.d,T),q:+s.q||0,m:+s.m||1};if(Array.isArray(s.w)&&s.w.length===3)o.w=s.w.map(Number);if(s.au)o.au=T(s.au);
   o.p=s.p.map((p,k)=>({id:T(p.id||'p'+k),n:T(p.n),a:T(p.a),b:T(p.b),me:p.me?1:0,c:doce(p.c,cel)}));return o})}
 const txt=x=>'{"app":"Familias","suscripciones":[\n'+clean(x).map(s=>JSON.stringify(s)).join(',\n')+'\n]}\n';
 try{const v=JSON.parse(localStorage.getItem(KEY));S=clean(Array.isArray(v)?v:v?.s);if(S&&v.base){base=v.base;sha=v.sha}}catch{}
@@ -173,6 +173,19 @@ function autoW(s,k){const f=getComputedStyle(document.body).fontFamily;cv.font='
 function when(t){const n=new Date(),h=new Date(n.getFullYear(),n.getMonth(),n.getDate());let m;
  if(m=/^(\d+)\s+([A-Z]{3})$/i.exec(t)){const k=MES.indexOf(m[2].toUpperCase());if(k<0)return null;const f=y=>new Date(y,k,Math.min(+m[1],new Date(y,k+1,0).getDate()));const d=f(h.getFullYear());return d<h?f(h.getFullYear()+1):d}
  if(m=/^(\d+)\/(\d+)\/(\d{4})$/.exec(t)){const d=new Date(+m[3],m[2]-1,+m[1]);return d<h?null:d}return null}
+/* en las tablas de 12 meses, después de DIC viene ENE */
+const anual=s=>s.d.every((t,k)=>t.toUpperCase().endsWith(' '+MES[k])),periodo=(s,c)=>Array.from({length:anual(s)?s.m:Math.min(s.m,12-c)},(_,k)=>(c+k)%12);
+/* Aviso automático: una semana antes de cada cobro, los que no han pagado pasan a amarillo y quien administra la familia, a pagado.
+   s.au guarda el último cobro ya avisado, para no volver a marcar lo que se cambie o se borre después. */
+const AVISO=7,dISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function avisar(){const n=new Date(),dia=k=>new Date(n.getFullYear(),n.getMonth(),n.getDate()+k),hoy=dISO(n),fin=dISO(dia(AVISO)),mes=dISO(dia(-31)),L=[];let cambio=false;
+ for(const s of S){if(!s.p.length)continue;const F=[];
+  s.d.forEach((t,c)=>{let m;if(m=/^(\d+)\s+([A-Z]{3})$/i.exec(t)){const k=MES.indexOf(m[2].toUpperCase());if(k>=0)for(const y of[-1,0,1]){const a=n.getFullYear()+y;F.push([dISO(new Date(a,k,Math.min(+m[1],new Date(a,k+1,0).getDate()))),c])}}
+   else if(m=/^(\d+)\/(\d+)\/(\d{4})$/.exec(t))F.push([dISO(new Date(+m[3],m[2]-1,+m[1])),c])});
+  for(const [f,c] of F.sort((a,b)=>a[0]<b[0]?-1:1)){if(f>fin||(s.au?f<=s.au||f<mes:f<hoy))continue;s.au=f;cambio=true;let y=false;
+   for(const p of s.p){if(p.me&&!s.q)continue;for(const j of periodo(s,c)){if(p.c[j]!==null)break;p.c[j]=p.me?s.q:'p';if(!p.me)y=true}}
+   if(y)L.push(s.name)}}
+ if(!cambio)return;hist=[];fut=[];btns();store();paint();if(L.length)toast('Pago próximo, marcado en amarillo: '+[...new Set(L)].join(', '))}
 const corta=t=>{const d=when(t),n=new Date();return d-n<366*864e5?d.getDate()+' '+MES[d.getMonth()].toLowerCase():t};
 const next=s=>{let b=-1,bd;s.d.forEach((t,i)=>{const d=when(t);if(d&&(!bd||d<bd)){bd=d;b=i}});return b};
 
@@ -214,8 +227,8 @@ $('zin').onclick=()=>zoom(z*1.25);$('zout').onclick=()=>zoom(z/1.25);$('zfit').o
 
 /* marcar */
 function cells(s,r,c,per,t){const v=s.p[r].c;if(!per||s.m<2)return[c];
- if(v[c]==='p'&&t!=='p'){let a=c,b=c;while(a>0&&v[a-1]==='p')a--;while(b<11&&v[b+1]==='p')b++;return Array.from({length:b-a+1},(_,k)=>a+k)}
- return Array.from({length:Math.min(s.m,12-c)},(_,k)=>c+k)}
+ if(v[c]==='p'&&t!=='p'){const an=anual(s),mv=(x,k)=>an?(x+k+12)%12:x+k,k=[c];while(k.length<12&&v[mv(k[0],-1)]==='p')k.unshift(mv(k[0],-1));while(k.length<12&&v[mv(k.at(-1),1)]==='p')k.push(mv(k.at(-1),1));return k}
+ return periodo(s,c)}
 function mark(i,r,c,t,per,amt){const s=S[i],k=cells(s,r,c,per,t);k.forEach(j=>s.p[r].c[j]=t==='p'?'p':t==='x'?null:amt??s.q);save();paint();
  const a=s.d[k[0]].toLowerCase(),b=s.d[k.at(-1)].toLowerCase();toast(`${s.p[r].n}, ${a}${k.length>1?' a '+b:''}: ${t==='p'?'pendiente':t==='x'?'vacío':'pagado '+eur((amt??s.q)*k.length)}`)}
 const ids=x=>x.split(',').map(Number);
@@ -280,10 +293,13 @@ ${F('f-am','Importe por casilla (€)',String(typeof v==='number'?v:s.q).replace
  if($('ps'))$('ps').onclick=e=>{const b=e.target.closest('button');if(b){press($('ps'),b);per=b===$('ps').lastElementChild}}}
 function colDlg(i,c){const s=S[i];
  open(`<h2 tabindex="-1" autofocus style="outline:0">${E(s.name)}, ${E(s.d[c].toLowerCase()||'sin fecha')}</h2><p>Se aplica a toda la columna${s.m>1?` y las siguientes, hasta ${s.m} meses`:''}.</p>
-<button class="big y" data-x="p">Pedir el pago a todos</button><button class="big k" data-x="k">Todos los pendientes han pagado</button><button class="big" data-x="x">Vaciar</button><div style="height:18px"></div>
+<button class="big y" data-x="p">Pedir el pago a todos</button><button class="big k" data-x="k">Todos los pendientes han pagado</button>${s.m>1?`<button class="big" data-x="x">Vaciar los ${s.m} meses</button>`:''}
+<p style="margin:18px 0 0">Cuando te cobren la mensualidad, borra solo esta columna:</p><button class="big b" data-x="c">Ya me han cobrado</button><div style="height:18px"></div>
 ${F('f-d','Fecha de esta columna (4 ENE o 10/04/2026)',s.d[c])}<button class="big g" data-x="d">Guardar fecha</button>`,
- x=>{snap();if(x==='d'){s.d[c]=V('f-d').toUpperCase();save();render();return}
-  for(let j=c;j<Math.min(12,c+s.m);j++)s.p.forEach(p=>{const v=p.c[j];if(x==='x')p.c[j]=null;else if(x==='k'){if(v==='p')p.c[j]=s.q}else if(v===null)p.c[j]=p.me?s.q:'p'});save();paint();toast('Columna actualizada')})}
+ x=>{if(x==='c'){const fal=s.p.filter(p=>p.c[c]==='p').map(p=>p.n),ya=()=>{snap();s.p.forEach(p=>p.c[c]=null);save();paint();toast('Mensualidad cobrada: columna '+s.d[c].toLowerCase()+' borrada')};
+   if(!fal.length)return ya();ask(`¿Borrar la columna ${s.d[c].toLowerCase()}?`,`${fal.length===1?'Aún falta':'Aún faltan'} por pagar: ${fal.join(', ')}. Se perderá ese aviso.`,ya,'Borrar columna');return false}
+  snap();if(x==='d'){s.d[c]=V('f-d').toUpperCase();save();render();return}
+  for(const j of periodo(s,c))s.p.forEach(p=>{const v=p.c[j];if(x==='x')p.c[j]=null;else if(x==='k'){if(v==='p')p.c[j]=s.q}else if(v===null)p.c[j]=p.me?s.q:'p'});save();paint();toast('Columna actualizada')})}
 function perDlg(i,r){const s=S[i],p=s.p[r]||{id:uid('p'),n:'',a:'',b:'',c:Array(12).fill(null)};
  open(`<h2 tabindex="-1" autofocus style="outline:0">${r<0?'Añadir persona':'Editar persona'}</h2><p>${E(s.name)}</p>${F('f-n','Nombre',p.n)}${F('f-a',E(s.c2),p.a)}${F('f-b',E(s.c3),p.b)}
 <label class="ck"><input type="checkbox" id="f-me" ${p.me?'checked':''}>Soy yo: al pedir el pago, contar como pagado</label>
@@ -343,7 +359,7 @@ function toXlsx(L){
  const sH=sty(1,'#BFBFBF',1,49),sT=sty(0,'',1,49),sM=sty(1,'',1,164),sY=sty(1,'#FFFF00',1,164),sS=sty(1,'#D9D9D9',1,164);
  const rows=[],mer=[],str=(c,r,t,s=0)=>`<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(t)}</t></is></c>`,row=(r,h,x)=>rows.push(`<row r="${r}" ht="${h}" customHeight="1">${x}</row>`);let r=2;
  for(const s of L){const f1=add(fonts,`<font><b/><sz val="18"/><color rgb="${rgb(s.fg)}"/><name val="Calibri"/></font>`),f2=add(fonts,`<font><sz val="11"/><color rgb="${rgb(s.fg)}"/><name val="Calibri"/></font>`),a=sty(f1,s.bg,0,49),b=sty(f2,s.bg,0,49),fillr=(r,st)=>[...COL.slice(2,16)].map(c=>`<c r="${c}${r}" s="${st}"/>`).join('');
-  const meta={id:s.id,q:s.q,m:s.m,bg:s.bg,fg:s.fg};if(s.w)meta.w=s.w;
+  const meta={id:s.id,q:s.q,m:s.m,bg:s.bg,fg:s.fg};if(s.w)meta.w=s.w;if(s.au)meta.au=s.au;
   row(r,26,str('B',r,s.name,a)+fillr(r,a)+str('R',r,JSON.stringify(meta)));mer.push(`B${r}:P${r}`);r++;
   row(r,18,str('B',r,`Pago por usuario: ${s.pay}  |  Pago oficial: ${s.off}`,b)+fillr(r,b));mer.push(`B${r}:P${r}`);r++;
   row(r,19,['NOMBRE',s.c2,s.c3,...s.d].map((t,i)=>str(COL[i+1],r,t,sH)).join(''));r++;const z=r;
@@ -372,7 +388,7 @@ async function fromXlsx(u){
   let m={};try{m=JSON.parse(Tx('R',r-2))||{}}catch{}const sub=/^\s*Pago por usuario:\s?(.*?)\s*\|\s*Pago \w+:\s?(.*)$/i.exec(Tx('B',r-1)),name=Tx('B',r-2),f=g.get('B'+(r-2)).f,P=new Set(),mo=[...COL.slice(4,16)];
   const s={id:uniq(T(m.id||'s_'+name),ids),name,bg:m.bg||(f?'#'+f.toLowerCase():'#404040'),fg:m.fg||'#ffffff',pay:sub?sub[1]:Tx('B',r-1),off:sub?sub[2]:'',c2:Tx('C',r),c3:Tx('D',r),d:mo.map(c=>fecha(V(c,r))),p:[]};if(m.w)s.w=m.w;
   for(let k=r+1;k<=max&&(Tx('B',k).trim()||Tx('R',k));k++){const i=Tx('R',k),me=i[0]==='*';s.p.push({id:uniq((me?i.slice(1):i)||'p_'+Tx('B',k),P),n:Tx('B',k),a:Tx('C',k),b:Tx('D',k),me:me?1:0,c:mo.map(c=>{const x=g.get(c+k),n=mon(x?.v);return n!==null?Math.round(n*100)/100:yel(x?.f)?'p':null})})}
-  s.m=+m.m||+(/cada (\d+) mes/i.exec(s.pay)||[])[1]||1;s.q=typeof m.q==='number'?m.q:s.p.flatMap(p=>p.c).filter(v=>typeof v==='number').at(-1)||0;out.push(s)}
+  if(m.au)s.au=m.au;s.m=+m.m||+(/cada (\d+) mes/i.exec(s.pay)||[])[1]||1;s.q=typeof m.q==='number'?m.q:s.p.flatMap(p=>p.c).filter(v=>typeof v==='number').at(-1)||0;out.push(s)}
  if(!out.length&&g.size)throw 0;return clean(out)}
 
 /* ---------- GitHub: los datos van a Familias.xlsx de un repositorio privado ---------- */
@@ -418,8 +434,8 @@ function mList(B,L,R,f){const M=x=>new Map((x||[]).map(o=>[o.id,o])),mb=M(B),ml=
  const [a,b]=eq(both(L),both(B||[]))?[R,L]:[L,R];
  return[...new Set([...a,...b].map(o=>o.id))].filter(i=>ml.has(i)&&mr.has(i)||!mb.has(i)).map(i=>ml.has(i)&&mr.has(i)?f(mb.get(i)||{},ml.get(i),mr.get(i)):ml.get(i)||mr.get(i))}
 const mObj=(b,l,r,skip)=>{const o={};for(const k of new Set([...Object.keys(l),...Object.keys(r)]))if(!skip.includes(k)){const v=pick(b[k],l[k],r[k]);if(v!==undefined)o[k]=v}return o};
-const m12=(b,l,r)=>l.map((v,i)=>pick(b?.[i],v,r[i]));
-const merge=(B,L,R)=>clean(mList(B,L,R,(b,l,r)=>({...mObj(b,l,r,['p','d']),d:m12(b.d,l.d,r.d),p:mList(b.p,l.p,r.p,(x,y,z)=>({...mObj(x,y,z,['c']),c:m12(x.c,y.c,z.c)}))})));
+const m12=(b,l,r)=>l.map((v,i)=>pick(b?.[i],v,r[i])),mCel=(b,l,r)=>l.map((v,i)=>(b?.[i]??null)===null&&v==='p'&&typeof r[i]==='number'?r[i]:pick(b?.[i],v,r[i]));
+const merge=(B,L,R)=>clean(mList(B,L,R,(b,l,r)=>({...mObj(b,l,r,['p','d']),d:m12(b.d,l.d,r.d),p:mList(b.p,l.p,r.p,(x,y,z)=>({...mObj(x,y,z,['c']),c:mCel(x.c,y.c,z.c)}))})));
 const adopt=M=>{if(txt(M)===txt(S))return;const first=!S.length;S=M;hist=[];fut=[];btns();render();if(!first)toast('Actualizado con los cambios de otro dispositivo')};
 
 async function sync(){
@@ -433,7 +449,7 @@ async function sync(){
    /* recién enviado, GitHub puede devolver unos segundos la versión anterior */
    const vieja=f.sha!==sha&&oldSha.has(f.sha)&&Date.now()-pushed<20000;
    if(f.sha!==sha&&!vieja){adopt(base?merge(clean(JSON.parse(base)),clean(S),f.d):f.d);base=txt(f.d);sha=f.sha;store()}
-   const t=txt(S);if(t===base){ok=true;break}
+   avisar();const t=txt(S);if(t===base){ok=true;break}
    const r=await putF(c,t,sha);if(cfg!==c)return;
    if(r.status===409||r.status===422){await new Promise(q=>setTimeout(q,600*(n+1)));continue}
    if(!r.ok)throw fail(r.status===404?'El token no puede escribir en ese repositorio.':'No se ha podido guardar (error '+r.status+').');
@@ -442,8 +458,8 @@ async function sync(){
  }catch(e){if(e.off)setSt('off');else setSt('err',e.own?e.message:'Error inesperado: '+e.message)}
  finally{running=false;if(again)later(300)}}
 function start(){if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
- if(cfg)sync();else if(lleno(G))connect();setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')drawP();if(document.visibilityState==='visible'||base&&txt(S)!==base)sync()});addEventListener('online',()=>cfg?sync():lleno(G)&&connect())}
+ const rev=()=>cfg?sync():!busy()&&avisar();rev();if(!cfg&&lleno(G))connect();setInterval(()=>{if(document.visibilityState==='visible')rev()},60000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')drawP();if(document.visibilityState==='visible'||base&&txt(S)!==base)rev()});addEventListener('online',()=>cfg?sync():lleno(G)&&connect())}
 
 const H=t=>`<h2 tabindex="-1" autofocus style="outline:0">${t}</h2>`;
 /* ---------- sección GitHub de Ajustes, igual que en Gastos ---------- */
