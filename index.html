@@ -25,15 +25,17 @@ h1{font-size:26px;line-height:1.05;letter-spacing:-.02em;margin:0 auto 0 0}
 .ib{height:44px;min-width:44px;padding:0 13px;border-radius:22px;background:var(--glass);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .ib:disabled{opacity:.4;cursor:default}.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #nube[data-st=ok]{color:var(--grn)}#nube[data-st=err]{color:var(--red)}#nube[data-st=sync] svg{animation:lat 1s ease-in-out infinite alternate}@keyframes lat{to{opacity:.35}}
-header{position:relative;z-index:2}
+header{position:absolute;top:0;left:0;right:0;z-index:2}
+/* el contenido pasa por detrás de la cabecera, difuminado; arriba del todo la capa no se ve */
+header::before{content:'';position:absolute;z-index:-1;inset:0 0 -16px;pointer-events:none;opacity:var(--velo,0);background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent)}
+h1 small{font-size:12px;font-weight:600;letter-spacing:0;opacity:.65;margin-left:6px}
 body:not([data-tab=s]) header>.sus{display:none}
 @media(max-width:600px){.wide{display:none}header{gap:6px}h1{font-size:23px}.ib{padding:0 11px}}@media(max-width:385px){header{gap:4px;padding-inline:10px}h1{font-size:19px}.ib{padding:0 8px}}
 /* móvil y tablet */
 @media(max-width:600px),(pointer:coarse){
-header::after{content:'';position:absolute;left:0;right:0;top:100%;height:30px;pointer-events:none;opacity:var(--velo,0);background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 74%,transparent) 35%,color-mix(in srgb,var(--bg) 26%,transparent) 70%,transparent)}
 #stage,.pg,dialog{scrollbar-width:none}:is(#stage,.pg,dialog)::-webkit-scrollbar{display:none}}
 </style>
-<header><h1>Familias</h1>
+<header><h1>Familias<small class="ver"></small></h1>
 <button class="ib sus" id="undo" aria-label="Deshacer" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
 <button class="ib sus" id="redo" aria-label="Rehacer" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 <button class="ib wide sus" id="zout" aria-label="Alejar">−</button>
@@ -43,7 +45,7 @@ header::after{content:'';position:absolute;left:0;right:0;top:100%;height:30px;p
 </header>
 
 <style>
-#area{flex:1;min-height:0;position:relative;margin:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}#stage{position:absolute;inset:0;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#area{flex:1;min-height:0;position:relative;margin:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}#stage{position:absolute;inset:0;overflow:auto;padding-top:var(--cab);scroll-padding-top:var(--cab);touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #stage[inert]{visibility:hidden}#wrap{margin:0 auto;overflow:hidden;position:relative}
 #sheet{width:1280px;padding:4px 20px 0;transform-origin:0 0;position:absolute;left:0;top:0;-webkit-text-size-adjust:none}
 .svc{border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:22px;box-shadow:0 0 0 1px var(--ring),0 1px 2px #0002,0 8px 24px #00000012}
@@ -99,7 +101,7 @@ button,#shut svg,.c span{transition:transform .13s ease-out,box-shadow .13s ease
 :root[data-modo=dark] :is(.big.y,.big.k,.big.g,.big.del,.big.b,.seg [aria-pressed=true],th.nx button){--tint:#00000038}
 .c.dn span,td .t.dn{background:var(--hov)}.c.p.dn span{background:#f2d000}
 .mo svg,.or svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pg{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);padding:6px 16px 130px}.pg>div{max-width:640px;margin:0 auto}.pg h2{font-size:28px;line-height:1.1;margin:4px 4px 14px}
+.pg{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);padding:calc(var(--cab) + 6px) 16px 130px;scroll-padding-top:var(--cab)}.pg>div{max-width:640px;margin:0 auto}.pg h2{font-size:28px;line-height:1.1;margin:4px 4px 14px}
 .box{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--ring),0 1px 2px #0002;overflow:hidden;margin-bottom:18px}.box.pad{padding:16px}.box p{margin:0 0 6px;color:var(--mut);font-size:15px}
 .pa{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:9px 14px;text-align:left}.pa+.pa{border-top:1px solid var(--line)}.pa i{flex:none;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;font-weight:800;font-size:19px;font-style:normal;box-shadow:0 0 0 1px var(--ring)}
 .pa>span{flex:1;min-width:0}.pa b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.pa small{display:block;font-size:14px;color:var(--mut);line-height:1.35}.pa em{display:inline-block;margin-top:5px;font-style:normal;font-weight:700;font-size:14px;background:var(--yel);color:#17171a;padding:2px 10px;border-radius:11px}
@@ -134,7 +136,7 @@ dialog p.er{color:var(--red);font-weight:600}
 <button class="big b or" id="bd"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Diagnosticar conexión</button>
 <div class="box" id="diag" style="margin-top:12px" hidden></div>
 <p class="nota">Los datos se guardan al cambiar cada campo. El token se queda solo en este dispositivo. Los cambios se suben solos al Excel unos segundos después de guardar; si no hay conexión, se suben al recuperarla.</p>
-<p id="foot">Familias v0.3.1, creada por Pedro González.</p></div></section></div>
+<p id="foot">Familias <span class="ver"></span>, creada por Pedro González.</p></div></section></div>
 <div id="toast" role="status"></div>
 <div id="dock">
 <nav id="tabs" aria-label="Pestañas"><div id="lens"></div>
@@ -146,7 +148,7 @@ dialog p.er{color:var(--red);font-weight:600}
 <dialog id="dlg"></dialog>
 
 <script>{
-const KEY='familias-datos-1',MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+const VERSION='1.0.0',KEY='familias-datos-1',MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
 const $=i=>document.getElementById(i),E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nf=new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),eur=n=>nf.format(n)+' €';
 const num=t=>{t=String(t).replace(/\s|€/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');const n=parseFloat(t);return isFinite(n)?Math.round(n*100)/100:null};
@@ -226,13 +228,16 @@ const fit=()=>Math.min(1.35,stage.clientWidth/W);
 /* en escritorio se abre al 100 % y se puede alejar más; en móvil y tablet, la hoja entera a lo ancho es el punto de partida y el mínimo */
 const escr=matchMedia('(min-width:601px) and (pointer:fine)'),inicio=()=>escr.matches?1:fit(),minZ=()=>escr.matches?.3:fit();
 const off=()=>Math.max(0,(stage.clientWidth-W*z)/2);
-let alto=0;function size(){wrap.style.width=W*z+'px';wrap.style.height=alto*z+100+'px';sheet.style.transform=`scale(${z})`;$('zfit').textContent=Math.round(z*100)+' %'}
+let alto=0,CH=0;function size(){wrap.style.width=W*z+'px';wrap.style.height=alto*z+100+'px';sheet.style.transform=`scale(${z})`;$('zfit').textContent=Math.round(z*100)+' %'}
 function zoom(n,mx=stage.clientWidth/2,my=stage.clientHeight/2,px,py){
- px??=(stage.scrollLeft+mx-off())/z;py??=(stage.scrollTop+my)/z;z=Math.min(2.5,Math.max(minZ(),n));fitted=Math.abs(z-inicio())<.002;size();stage.scrollLeft=px*z+off()-mx;stage.scrollTop=py*z-my}
+ px??=(stage.scrollLeft+mx-off())/z;py??=(stage.scrollTop+my-CH)/z;z=Math.min(2.5,Math.max(minZ(),n));fitted=Math.abs(z-inicio())<.002;size();stage.scrollLeft=px*z+off()-mx;stage.scrollTop=py*z+CH-my}
 function layout(){if(fitted)z=inicio();else z=Math.max(z,minZ());size()}
 const ro=new ResizeObserver(layout);ro.observe(stage);
+/* CH: alto de la cabecera, que ahora va por encima del contenido */
+const cab=document.querySelector('header'),mide=()=>{CH=cab.offsetHeight;document.body.style.setProperty('--cab',CH+'px')};mide();const roc=new ResizeObserver(mide);roc.observe(cab);
+document.querySelectorAll('.ver').forEach(x=>x.textContent='v'+VERSION);
 let pin=null,pinEnd=0;const mid=t=>{const r=stage.getBoundingClientRect();return[(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top]},dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-stage.addEventListener('touchstart',e=>{if(e.touches.length===2){e.preventDefault();const [x,y]=mid(e.touches);pin={d:dist(e.touches),z,px:(stage.scrollLeft+x-off())/z,py:(stage.scrollTop+y)/z}}},{passive:false});
+stage.addEventListener('touchstart',e=>{if(e.touches.length===2){e.preventDefault();const [x,y]=mid(e.touches);pin={d:dist(e.touches),z,px:(stage.scrollLeft+x-off())/z,py:(stage.scrollTop+y-CH)/z}}},{passive:false});
 stage.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();const [x,y]=mid(e.touches);const q=pin,n=q.z*dist(e.touches)/q.d;cancelAnimationFrame(q.f);q.f=requestAnimationFrame(()=>zoom(n,x,y,q.px,q.py))}},{passive:false});
 for(const n of['touchend','touchcancel'])stage.addEventListener(n,e=>{if(pin&&e.touches.length<2){pin=null;pinEnd=Date.now()}});
 for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
@@ -257,7 +262,7 @@ document.addEventListener('pointercancel',()=>{if(sel?.t)return;sel=null;selOff(
 let lt=0,lp=null;const lFin=()=>{clearTimeout(lt);lp=null;if(sel?.t){sel=null;selOff()}};
 const bajo=(x,y)=>{const b=document.elementsFromPoint(x,y).map(n=>n.closest?.('.c')).find(Boolean);return b?ids(b.dataset.c):null};
 const lMueve=()=>{const x=bajo(lp.x,lp.y);if(x&&x[0]===sel.a[0]&&String(x)!==String(sel.b)){sel.b=x;selPinta()}};
-function lBorde(){if(!sel?.t||!lp)return;const r=stage.getBoundingClientRect(),v=(p,a,b)=>p<a+36?-7:p>b-36?7:0,dx=v(lp.x,r.left,r.right),dy=v(lp.y,r.top,r.bottom-84);if(lp.mov&&(dx||dy)){stage.scrollBy(dx,dy);lMueve()}requestAnimationFrame(lBorde)}
+function lBorde(){if(!sel?.t||!lp)return;const r=stage.getBoundingClientRect(),v=(p,a,b)=>p<a+36?-7:p>b-36?7:0,dx=v(lp.x,r.left,r.right),dy=v(lp.y,r.top+CH,r.bottom-84);if(lp.mov&&(dx||dy)){stage.scrollBy(dx,dy);lMueve()}requestAnimationFrame(lBorde)}
 stage.addEventListener('touchstart',e=>{lFin();const b=e.target.closest('.c'),t=e.touches[0];if(e.touches.length>1||!b)return;lp={x:t.clientX,y:t.clientY,x0:t.clientX,y0:t.clientY};
  lt=setTimeout(()=>{if(!lp||dlg.open)return;const x=ids(b.dataset.c);sel={a:x,b:x,t:true};selPinta();navigator.vibrate?.(12);requestAnimationFrame(lBorde)},380)},{passive:true});
 stage.addEventListener('touchmove',e=>{if(!lp)return;const t=e.touches[0];lp.x=t.clientX;lp.y=t.clientY;const l=Math.hypot(t.clientX-lp.x0,t.clientY-lp.y0);if(!sel?.t){if(l>9)lFin();return}e.preventDefault();if(l>9)lp.mov=true;lMueve()},{passive:false});
@@ -278,13 +283,13 @@ stage.addEventListener('touchend',e=>{const t=e.changedTouches[0],n=Date.now(),a
  e.preventDefault();prev=null;clearTimeout(pend);pend=0;zoom(0)},{passive:false});
 sheet.addEventListener('click',e=>{
  if(Date.now()-pinEnd<350)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;clearTimeout(pend);pend=0;
- if(matchMedia('(pointer:coarse)').matches&&z<.5&&e.detail){const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;zoom(.85,stage.clientWidth/2,stage.clientHeight/2,(stage.scrollLeft+x)/z,(stage.scrollTop+y)/z);zoomAt=Date.now();prev=null;return}
+ if(matchMedia('(pointer:coarse)').matches&&z<.5&&e.detail){const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;zoom(.85,stage.clientWidth/2,stage.clientHeight/2,(stage.scrollLeft+x)/z,(stage.scrollTop+y-CH)/z);zoomAt=Date.now();prev=null;return}
  const tactil=Date.now()-tapAt<700,abrir=f=>{if(tactil&&!fitted)pend=setTimeout(()=>{pend=0;f()},290);else f()};
  if(d.c){const [i,r,c]=ids(d.c);abrir(()=>cellDlg(i,r,c))}
  else if(d.h)abrir(()=>colDlg(...ids(d.h)));else if(d.p)abrir(()=>perDlg(...ids(d.p)));else if(d.a)abrir(()=>perDlg(+d.a,-1));else if(d.s)abrir(()=>svcDlg(+d.s))});
 /* las tarjetas se desvanecen al pasar bajo los botones */
 const PG={s:stage,p:$('pagos'),a:$('aj')};let tab='s';
-const cab=document.querySelector('header');let veloV=-1;const velo=()=>{const v=Math.min(1,Math.max(0,PG[tab].scrollTop/24));if(v!==veloV)cab.style.setProperty('--velo',veloV=v)};
+let veloV=-1;const velo=()=>{const v=Math.min(1,Math.max(0,PG[tab].scrollTop/24));if(v!==veloV)cab.style.setProperty('--velo',veloV=v)};
 for(const k in PG)PG[k].addEventListener('scroll',velo,{passive:true});
 /* la hoja sigue montada debajo para no perder ni el zoom ni la posición */
 function setTab(t){clearTimeout(pend);pend=0;if(t===tab&&t!=='s')PG[t].scrollTo({top:0,behavior:suave()});tab=t;document.body.dataset.tab=t;for(const k of['p','a'])PG[k].hidden=k!==t;stage.inert=t!=='s';press($('tabs'),$('tabs').querySelector(`[data-tab=${t}]`));if(t==='p')drawP();velo();lens()}
