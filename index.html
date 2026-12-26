@@ -2,12 +2,12 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Familias</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Familias"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#e8e6e1"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Familias"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#e8e6e1"><meta name="robots" content="noindex">
 <style>
 :root{color-scheme:light!important;--bg:#e8e6e1;--card:#fff;--head:#dcdad5;--sum:#efede9;--line:#d5d2cb;--ink:#17171a;--mut:#5d5b57;--glass:#ffffffe8;--yel:#ffe100;--ring:#0000;--hov:#0000000f;--tint:#00000021;--red:#c00000;--grn:#34c759;--rjo:#ff3b30;--blu:#007aff;--vid:#ffffffd9;--lens:#7676802e;--vsh:0 0 0 .5px #ffffffc0,0 10px 34px #0002,0 1px 3px #0001,inset 0 1px 0 #ffffffe6;--ong:#fff;--act:#17171a;--on:#fff}
 :root[data-modo=dark]{color-scheme:dark!important;--bg:#000;--card:#141414;--head:#262626;--sum:#1e1e1e;--line:#333;--ink:#f5f5f5;--mut:#a8a8a8;--glass:#1f1f1fec;--ring:#303030;--hov:#ffffff17;--tint:#ffffff2e;--red:#ff6b6b;--grn:#30d158;--rjo:#ff453a;--blu:#0a84ff;--vid:#1c1c1ee0;--lens:#ffffff24;--vsh:0 0 0 .5px #ffffff30,0 10px 34px #0008,inset 0 1px 0 #ffffff29;--ong:#000;--act:#f5f5f5;--on:#141414}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{height:100%;margin:0;overflow:hidden}
+html,body{height:100%;margin:0;overflow:hidden}@media(display-mode:standalone){html,body{height:100vh}}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif}
 button,input{font:inherit;color:inherit}button{-webkit-tap-highlight-color:transparent;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
 :focus-visible{outline:3px solid #0a84ff;outline-offset:-2px}
@@ -75,7 +75,7 @@ tfoot button{font-weight:600;color:var(--mut);text-align:left;padding-left:16px}
 .seg{display:flex;gap:4px}.seg button{flex:1;height:46px;border-radius:22px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--act);color:var(--on)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:4;background:#17171a;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 1px #fff3;pointer-events:none;opacity:0;transition:opacity .2s}#toast.on{opacity:1}
-dialog{border:0;border-radius:28px;padding:20px;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0007}
+dialog{border:0;border-radius:28px;padding:20px;width:min(420px,calc(100% - 24px));max-height:calc(100% - 2*max(12px,env(safe-area-inset-top)));overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0007}
 /* aparición de las ventanas */
 dialog.in{animation:sale .36s cubic-bezier(.2,1.25,.35,1) both}dialog[open]::backdrop{animation:fondo .24s ease-out both}
 @keyframes sale{from{opacity:0;transform:translateY(36px) scale(.92)}45%{opacity:1}to{opacity:1;transform:none}}@keyframes fondo{from{opacity:0}}
@@ -148,7 +148,7 @@ dialog p.er{color:var(--red);font-weight:600}
 <dialog id="dlg"></dialog>
 
 <script>{
-const VERSION='1.0.0',KEY='familias-datos-1',MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+const VERSION='1.0.1',KEY='familias-datos-1',MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
 const $=i=>document.getElementById(i),E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nf=new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),eur=n=>nf.format(n)+' €';
 const num=t=>{t=String(t).replace(/\s|€/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');const n=parseFloat(t);return isFinite(n)?Math.round(n*100)/100:null};
@@ -311,9 +311,9 @@ const ini=e=>{y0=e.touches[0].clientY},mov=e=>{if(!e.cancelable||e.touches.lengt
  const b=dlg.getBoundingClientRect(),t=e.touches[0],fuera=t.clientX<b.left||t.clientX>b.right||t.clientY<b.top||t.clientY>b.bottom,max=dlg.scrollHeight-dlg.clientHeight;if(fuera||max<=1||dy>0&&dlg.scrollTop<=0||dy<0&&dlg.scrollTop>=max-1)e.preventDefault()};
 /* solo se vigila el dedo mientras hay una ventana: fuera de ella, el desplazamiento va libre */
 vigila=v=>{const f=v?'addEventListener':'removeEventListener';document[f]('touchstart',ini,{passive:true});document[f]('touchmove',mov,{passive:false})};
-const place=()=>{if(!vv)return;const tec=dlg.open&&vv.scale<1.05&&document.documentElement.clientHeight-vv.height>120;
+const place=()=>{if(!vv)return;const sat=parseFloat(getComputedStyle(cab).paddingTop)-10;const tec=dlg.open&&vv.scale<1.05&&document.documentElement.clientHeight-vv.height>120;
  if(!tec){if(dlg.style.top){dlg.style.cssText='';scrollTo(0,0)}return}
- dlg.style.maxHeight=vv.height-16+'px';dlg.style.bottom='auto';dlg.style.marginTop='0';dlg.style.top=vv.offsetTop+Math.max(8,(vv.height-dlg.offsetHeight)/2)+'px';
+ dlg.style.maxHeight=vv.height-16-sat+'px';dlg.style.bottom='auto';dlg.style.marginTop='0';dlg.style.top=vv.offsetTop+sat+Math.max(8,(vv.height-sat-dlg.offsetHeight)/2)+'px';
  const f=document.activeElement;if(dlg.contains(f)&&f.tagName==='INPUT'){const a=f.getBoundingClientRect(),b=dlg.getBoundingClientRect();if(a.bottom>b.bottom-12)dlg.scrollTop+=a.bottom-b.bottom+24;else if(a.top<b.top+50)dlg.scrollTop-=b.top+50-a.top}};
 if(vv)for(const n of['resize','scroll'])vv.addEventListener(n,place);dlg.addEventListener('close',()=>{vigila(false);dlg.style.cssText='';scrollTo(0,0)});dlg.addEventListener('focusin',()=>setTimeout(place,60))}
 /* ventanas */
