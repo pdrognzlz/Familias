@@ -7,13 +7,16 @@
 :root{color-scheme:light!important;--bg:#e8e6e1;--card:#fff;--head:#dcdad5;--sum:#efede9;--line:#d5d2cb;--ink:#17171a;--mut:#5d5b57;--glass:#ffffffe8;--yel:#ffe100;--ring:#0000;--hov:#0000000f;--tint:#00000021;--red:#c00000;--grn:#34c759;--rjo:#ff3b30;--blu:#007aff;--vid:#ffffffd9;--lens:#7676802e;--vsh:0 0 0 .5px #ffffffc0,0 10px 34px #0002,0 1px 3px #0001,inset 0 1px 0 #ffffffe6;--ong:#fff;--act:#17171a;--on:#fff}
 :root[data-modo=dark]{color-scheme:dark!important;--bg:#000;--card:#141414;--head:#262626;--sum:#1e1e1e;--line:#333;--ink:#f5f5f5;--mut:#a8a8a8;--glass:#1f1f1fec;--ring:#303030;--hov:#ffffff17;--tint:#ffffff2e;--red:#ff6b6b;--grn:#30d158;--rjo:#ff453a;--blu:#0a84ff;--vid:#1c1c1ee0;--lens:#ffffff24;--vsh:0 0 0 .5px #ffffff30,0 10px 34px #0008,inset 0 1px 0 #ffffff29;--ong:#000;--act:#f5f5f5;--on:#141414}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{height:100%;margin:0;overflow:hidden}@media(display-mode:standalone){html,body{height:100vh}}
+html,body{height:100%;margin:0;overflow:hidden}body{position:relative;--cab:calc(60px + env(safe-area-inset-top))}
+/* app instalada en iOS: el sistema entrega la pantalla sin la altura de la barra de estado (WebKit 301108) salvo que la página mida lo que la pantalla y su raíz no recorte */
+html.app{height:min(100lvh,calc(100% + env(safe-area-inset-top)));overflow:auto;overscroll-behavior:none;scrollbar-width:none}html.app::-webkit-scrollbar{display:none}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif}
 button,input{font:inherit;color:inherit}button{-webkit-tap-highlight-color:transparent;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
 :focus-visible{outline:3px solid #0a84ff;outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script>
 /* window.modo: light, dark o auto. data-modo lleva siempre el modo ya resuelto */
+if(navigator.standalone===true||matchMedia('(display-mode:standalone)').matches)document.documentElement.classList.add('app');
 {const q=matchMedia('(prefers-color-scheme:dark)');let m='auto';try{m=localStorage.getItem('familias-modo')||'auto'}catch{}
 const put=()=>{const v=m==='auto'?(q.matches?'dark':'light'):m;document.documentElement.dataset.modo=v;const c=document.querySelector('meta[name=theme-color]');if(c)c.content=v==='dark'?'#000000':'#e8e6e1'};
 window.modo={get:()=>m,set(v){m=v;try{localStorage.setItem('familias-modo',v)}catch{}put()}};q.addEventListener('change',put);put()}
@@ -66,7 +69,7 @@ th .l{font-size:11px;letter-spacing:-.03em;padding:0}th.nx .l{font-size:10px;let
 tfoot td{background:var(--sum);border-bottom:0;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mut)}tfoot td.has{color:var(--ink)}
 tfoot button{font-weight:600;color:var(--mut);text-align:left;padding-left:16px}
 #foot{text-align:center;color:var(--mut);font-size:14px;margin:28px 0 6px}
-#dock{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:center;align-items:center;gap:10px;padding:0 8px;pointer-events:none;z-index:3}
+#dock{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:center;align-items:center;gap:10px;padding:0 8px;pointer-events:none;z-index:3}
 #tabs,#add{pointer-events:auto;background:var(--vid);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:var(--vsh)}
 #tabs{display:flex;position:relative;border-radius:34px;padding:5px}#lens{position:absolute;top:5px;left:0;height:calc(100% - 10px);border-radius:28px;background:var(--lens);transition:transform .45s cubic-bezier(.3,1.35,.45,1),width .45s cubic-bezier(.3,1.35,.45,1)}
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:7px 0 6px;font-size:10.5px;letter-spacing:-.01em;font-weight:600;border-radius:28px;transition:transform .2s,color .2s}.tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tab[aria-pressed=true]{color:var(--blu)}.tab.dn{transform:scale(.92)}
@@ -74,7 +77,7 @@ tfoot button{font-weight:600;color:var(--mut);text-align:left;padding-left:16px}
 @media(hover:hover) and (pointer:fine){.tab:hover{color:var(--blu)}#add:hover{background:color-mix(in srgb,var(--grn) 82%,#000)}}
 .seg{display:flex;gap:4px}.seg button{flex:1;height:46px;border-radius:22px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--act);color:var(--on)}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:4;background:#17171a;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 1px #fff3;pointer-events:none;opacity:0;transition:opacity .2s}#toast.on{opacity:1}
+#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:4;background:#17171a;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 0 0 1px #fff3;pointer-events:none;opacity:0;transition:opacity .2s}#toast.on{opacity:1}
 dialog{border:0;border-radius:28px;padding:20px;width:min(420px,calc(100% - 24px));max-height:calc(100% - 2*max(12px,env(safe-area-inset-top)));overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0007}
 /* aparición de las ventanas */
 dialog.in{animation:sale .36s cubic-bezier(.2,1.25,.35,1) both}dialog[open]::backdrop{animation:fondo .24s ease-out both}
@@ -148,7 +151,7 @@ dialog p.er{color:var(--red);font-weight:600}
 <dialog id="dlg"></dialog>
 
 <script>{
-const VERSION='1.0.1',KEY='familias-datos-1',MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+const VERSION='1.0.2',KEY='familias-datos-1',MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
 const $=i=>document.getElementById(i),E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nf=new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),eur=n=>nf.format(n)+' €';
 const num=t=>{t=String(t).replace(/\s|€/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');const n=parseFloat(t);return isFinite(n)?Math.round(n*100)/100:null};
@@ -234,7 +237,7 @@ function zoom(n,mx=stage.clientWidth/2,my=stage.clientHeight/2,px,py){
 function layout(){if(fitted)z=inicio();else z=Math.max(z,minZ());size()}
 const ro=new ResizeObserver(layout);ro.observe(stage);
 /* CH: alto de la cabecera, que ahora va por encima del contenido */
-const cab=document.querySelector('header'),mide=()=>{CH=cab.offsetHeight;document.body.style.setProperty('--cab',CH+'px')};mide();const roc=new ResizeObserver(mide);roc.observe(cab);
+const cab=document.querySelector('header'),mide=()=>{CH=cab.offsetHeight};mide();const roc=new ResizeObserver(mide);roc.observe(cab,{box:'border-box'});
 document.querySelectorAll('.ver').forEach(x=>x.textContent='v'+VERSION);
 let pin=null,pinEnd=0;const mid=t=>{const r=stage.getBoundingClientRect();return[(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top]},dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 stage.addEventListener('touchstart',e=>{if(e.touches.length===2){e.preventDefault();const [x,y]=mid(e.touches);pin={d:dist(e.touches),z,px:(stage.scrollLeft+x-off())/z,py:(stage.scrollTop+y-CH)/z}}},{passive:false});
